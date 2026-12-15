@@ -52,6 +52,18 @@ The shark facts and "myth or fact?" answers live in `apps/web/content/facts.ts`,
 
 Species photos come from Wikimedia Commons (public domain, CC BY, or CC BY-SA only) and are listed with their photographer and license in `apps/web/content/species-images.ts`; `seed:content` copies them onto the species rows and refuses a photo with no author or an unaccepted license. Credits show under the big photos and on `/credits`, which the footer links to. Photos load straight from Wikimedia's servers.
 
+## Journeys
+
+Species pages can show a map of tagged sharks' estimated routes, drawn from open satellite-tag data published by Fisheries and Oceans Canada under the Open Government Licence - Canada. The data sets are listed in `apps/web/content/journeys.ts` (species, record link, licence, and the credit line shown under every map). Load them into a database with:
+
+```
+pnpm --filter @sharkly/web seed:journeys                 # download, check, and store every data set
+pnpm --filter @sharkly/web seed:journeys -- --dry-run    # download and check only; stores nothing
+pnpm --filter @sharkly/web seed:journeys -- --only dfo-white-shark --file C:/tmp/maps.zip   # use a zip you downloaded yourself
+```
+
+It asks open.canada.ca for the record, refuses anything not under that licence, and refuses a whole data set if any position is bad (the file and line are named). Running it again replaces each shark's positions, so new data from the publisher comes in. Species must already be loaded (`seed:content` first). The maps are drawn from our own database as plain SVG, so visitors' browsers contact nothing else. They are past, estimated routes, not live positions; the newest white shark position published so far is from December 2025. The land outline is Natural Earth (public domain) in `content/land.ts`. To add a species, add an entry to `journeys.ts`; the map window is fitted to the sharks' range, but the bundled land outline only covers the western North Atlantic (longitude -100 to -30, latitude 12 to 60), so other regions need a wider outline first.
+
 ## Voting
 
 Members vote on a future Shark of the Month at `/vote`. Rounds and candidates are in `apps/web/content/voting.ts`; the open round is the earliest whose month has not started. One vote per member per round is enforced by the database. When a round ends, add the winner to `featuredMonths` in `content/species.ts` by hand and run `seed:content`.

@@ -13,7 +13,7 @@ const explore = [
 
 const about = [
   { href: "/join", label: "Join the club" },
-  { href: "/credits", label: "Photo credits" },
+  { href: "/credits", label: "Credits" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ];

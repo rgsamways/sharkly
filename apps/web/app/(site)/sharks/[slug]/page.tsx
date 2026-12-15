@@ -5,8 +5,11 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ConservationLabel } from "@/components/conservation-label";
 import { SharkPicture } from "@/components/shark-picture";
+import { JourneysMap } from "@/components/journeys-map";
 import { SizeBar } from "@/components/size-bar";
+import { journeyDatasets } from "@/content/journeys";
 import { speciesEntries } from "@/content/species";
+import { getJourneysForSpecies } from "@/lib/journeys-read";
 import { sharkPreview } from "@/lib/previews";
 import { getSpeciesBySlug } from "@/lib/species";
 import { formatLength, habitatLabel, sizeBand, sizeBandLabel } from "@/lib/species-rules";
@@ -66,6 +69,10 @@ async function Profile({ slug }: { slug: string }) {
       : shark.depthMaxM !== null
         ? `Down to ${shark.depthMaxM.toLocaleString("en-CA")} m`
         : null;
+
+  // The journeys map shows only for species that have a data set and stored journeys.
+  const journeyDataset = journeyDatasets.find((d) => d.speciesSlug === shark.slug);
+  const journeys = journeyDataset ? await getJourneysForSpecies(shark.id) : [];
 
   return (
     <article className="mt-4">
@@ -127,6 +134,15 @@ async function Profile({ slug }: { slug: string }) {
           </Fact>
         </dl>
       </section>
+
+      {journeyDataset && journeys.length > 0 && (
+        <JourneysMap
+          slug={shark.slug}
+          speciesName={shark.commonName}
+          journeys={journeys}
+          dataset={journeyDataset}
+        />
+      )}
 
       <section className="mt-8">
         <h2 className="font-display text-2xl font-semibold">Where we got this</h2>

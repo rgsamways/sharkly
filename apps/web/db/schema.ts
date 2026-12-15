@@ -6,6 +6,7 @@ import * as newsletter from "./newsletter-schema";
 import * as speciesTables from "./species-schema";
 import * as factTables from "./facts-schema";
 import * as voteTables from "./votes-schema";
+import * as journeyTables from "./journeys-schema";
 
 export const schema = {
   ...auth,
@@ -15,6 +16,7 @@ export const schema = {
   ...speciesTables,
   ...factTables,
   ...voteTables,
+  ...journeyTables,
 };
 
 /** The database handle every function expects: `drizzle(pool, { schema })`. */
