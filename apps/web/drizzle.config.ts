@@ -9,6 +9,7 @@ export default defineConfig({
     "./db/species-schema.ts",
     "./db/facts-schema.ts",
     "./db/votes-schema.ts",
+    "./db/journeys-schema.ts",
   ],
   out: "./drizzle",
   dialect: "postgresql",

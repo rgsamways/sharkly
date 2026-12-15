@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { journeyDatasets } from "@/content/journeys";
 import { speciesEntries } from "@/content/species";
 import { speciesImages } from "@/content/species-images";
 import { imageAtWidth } from "@/lib/species-images";
 
 export const metadata: Metadata = {
-  title: "Photo credits",
-  description: "Who took the photos on Sharkly, and the licenses they are shared under.",
+  title: "Credits",
+  description:
+    "Who took the photos and who shared the tracking data on Sharkly, and the licenses they are shared under.",
 };
 
-/** Every photo with its photographer and license. This page needs no database. */
+/**
+ * Every photo with its photographer and license, then the tracking data sets behind the journeys
+ * maps. This page needs no database: the data sets come from content/journeys.ts.
+ */
 export default function CreditsPage() {
   const rows = speciesEntries
     .map((s) => ({ species: s, image: speciesImages[s.slug] }))
@@ -21,7 +26,8 @@ export default function CreditsPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-display text-4xl font-semibold">Photo credits</h1>
+      <h1 className="font-display text-4xl font-semibold">Credits</h1>
+      <h2 className="mt-6 font-display text-2xl font-semibold">Photos</h2>
       <p className="mt-2 text-lg text-muted">
         Thank you to the photographers who share their pictures so everyone can learn about sharks.
         All of these come from{" "}
@@ -46,14 +52,14 @@ export default function CreditsPage() {
               className="aspect-[3/2] w-24 shrink-0 rounded-lg bg-surface-2 object-cover sm:w-32"
             />
             <div className="min-w-0">
-              <h2 className="font-display text-lg font-semibold">
+              <h3 className="font-display text-lg font-semibold">
                 <Link
                   href={`/sharks/${species.slug}`}
                   className="underline-offset-4 hover:underline"
                 >
                   {species.commonName}
                 </Link>
-              </h2>
+              </h3>
               <p className="text-sm">
                 {image.photographer ? `Photo by ${image.photographer}` : "Photographer not named"}
                 {" · "}
@@ -82,6 +88,53 @@ export default function CreditsPage() {
           </li>
         ))}
       </ul>
+
+      {journeyDatasets.length > 0 && (
+        <section className="mt-10">
+          <h2 className="font-display text-2xl font-semibold">Tracking data</h2>
+          <p className="mt-2 text-lg text-muted">
+            The journeys maps use tracking data that scientists have shared openly. These are
+            estimates worked out from tags, not live positions.
+          </p>
+          <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface">
+            {journeyDatasets.map((d) => {
+              const shark = speciesEntries.find((s) => s.slug === d.speciesSlug);
+              return (
+                <li key={d.key} className="p-3 sm:p-4">
+                  <h3 className="font-display text-lg font-semibold">
+                    <Link
+                      href={`/sharks/${d.speciesSlug}`}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {shark?.commonName ?? d.speciesSlug}
+                    </Link>
+                  </h3>
+                  <p className="text-sm">
+                    {d.title} · {d.publisher} ·{" "}
+                    <a
+                      href={d.licenceUrl}
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4"
+                    >
+                      {d.licence}
+                    </a>
+                  </p>
+                  <p className="text-sm">{d.attribution}</p>
+                  <p className="text-sm">
+                    <a
+                      href={d.recordUrl}
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4"
+                    >
+                      See the data set on open.canada.ca
+                    </a>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }
