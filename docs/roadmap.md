@@ -26,7 +26,7 @@ Change names are the slug in brackets. "Idea" items come from Robin's earlier no
 
 ## In progress
 
-- [ ] **Shark journeys, white shark first.** A map of tagged white shark routes on the species page, from Fisheries and Oceans Canada open data (`shark-journeys`). Proposed; tasks 1.1 to 1.3 done. See `openspec/changes/shark-journeys/`.
+- [ ] **Shark journeys, white shark first.** A map of tagged white shark routes on the species page, from Fisheries and Oceans Canada open data (`shark-journeys`). Built, tested locally and in pull request #30 (CI green); not live until the production migration and data load, then the merge. See `openspec/changes/shark-journeys/`.
 
 ## Next, in the order I'd suggest
 
