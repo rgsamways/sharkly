@@ -31,23 +31,23 @@ Planned in `docs/` the BMAD way (`docs/workflow.md`): `brief.md`, `requirements.
 
 ### Phase 0: housekeeping and setup
 
-- [ ] BMAD workflow, commands, staging decision (pull request #31, open).
-- [ ] Planning documents (this pull request): not an OpenSpec change.
-- [x] Archive `shark-journeys` (this pull request).
-- [ ] `readme-and-dns-notes`: commit or delete `docs/sharkly.ca.zone`.
+- [x] BMAD workflow, commands, staging decision (pull request #31).
+- [x] Planning documents (pull request #32).
+- [x] Archive `shark-journeys` (pull request #33).
+- [ ] Next.js security upgrade (`next-security-upgrade`): 16.4.3 to 16.5.2, which fixes seven advisories published 2026-12-15. **In progress.**
 - [ ] Staging set up (`staging-setup`): Vercel settings and a staging database or content-only staging (decision 0002). Needs Robin's go-ahead. Staging is never indexed (R-11).
-- [ ] Next.js security upgrade (`next-security-upgrade`): 16.4.3 prints a known-vulnerability notice. [decision: Robin]
+- [ ] `readme-and-dns-notes`: commit or delete `docs/sharkly.ca.zone`.
 
-### Phase 1: quick, visible wins on the current look
+### Phase 1: Deep foundation (Robin wants the new look live first; tested on staging)
 
-- [ ] Journeys guide (`journeys-guide`, R-37). Proposal already drafted in `openspec/changes/journeys-guide/`; needs Robin's approval.
-- [ ] About page and credits update (`about-and-credits`, R-22, R-23). Small, text only.
-
-### Phase 2: Deep foundation (lands before features, tested on staging)
-
-- [ ] Deep theme (`deep-theme`, R-13 to R-16, R-06, R-07): tokens in `@theme`, fonts, header, footer, sunlight glow, progress line, applied to every existing page (R-25 to R-36). Includes the contrast and 360px checks. [decision: Robin] light "Shallows" variant or dark only.
+- [ ] Deep theme (`deep-theme`, R-13 to R-16, R-06, R-07): tokens in `@theme`, fonts, header, footer, sunlight glow, progress line, applied to every existing page (R-25 to R-36). **The glow's rays are soft, not sharply defined, like light in real water (Robin, 2026-12-15).** Includes the contrast and 360px checks. [decision: Robin] light "Shallows" variant or dark only (recommended: dark only).
 - [ ] Depth strip (`depth-strip`, R-17, R-18): the component on profiles, all the sharks, vote and compare; add zone-name sources.
 - [ ] Three-way compare (`compare-three`, R-33). Small.
+
+### Phase 2: small wins, built in the Deep look
+
+- [ ] Journeys guide (`journeys-guide`, R-37). Proposal approved 2026-12-15 and parked on the `journeys-guide` branch (not pushed). Rebase it onto the Deep look.
+- [ ] About page and credits update (`about-and-credits`, R-22, R-23). Small, text only.
 
 ### Phase 3: content features, one change each (Robin reads each content file first, R-82)
 
