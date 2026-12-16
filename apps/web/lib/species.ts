@@ -1,16 +1,27 @@
-import { and, asc, desc, eq, ilike, lte, or, sql, type SQL } from "drizzle-orm";
 import { cacheLife } from "next/cache";
-import { sharkOfTheMonth, species } from "@/db/species-schema";
-import { getDb } from "./db";
+import { featuredMonths, speciesEntries, type SpeciesEntry } from "@/content/species";
+import { speciesImages } from "@/content/species-images";
+import { creditText } from "./species-images";
 import { currentFeatureMonth, sizeBandRange, type SpeciesFilters } from "./species-rules";
 
 /*
- * Reads for the public species and Shark of the Month pages. Callers run `await connection()`
- * inside a Suspense boundary first, so none of this touches the database while the site builds.
- * The reads are cached for about an hour, which is also how fast a new month shows up.
+ * Reads for the public species and Shark of the Month pages. They read the content files
+ * (content/species.ts), not the database, so the pages can be built ahead of time and arrive
+ * whole. The database copy is only needed where something points at a species row (journeys and
+ * votes). "This month's shark" depends on the date, so those reads are cached for about an hour:
+ * a new month shows within the hour, with no redeploy.
  */
 
-export type Species = typeof species.$inferSelect;
+/** A species as the pages use it: the written entry plus its photo and credit, and plain nulls. */
+export type Species = Omit<SpeciesEntry, "depthMinM" | "depthMaxM"> & {
+  /** The slug again, handy as a list key. */
+  id: string;
+  depthMinM: number | null;
+  depthMaxM: number | null;
+  imageUrl: string | null;
+  imageCredit: string | null;
+  imageCreditUrl: string | null;
+};
 
 export interface FeaturedShark {
   month: string;
@@ -18,64 +29,67 @@ export interface FeaturedShark {
   species: Species;
 }
 
-/** Escapes % and _ so a search for "100%" is matched as text, not as a wildcard. */
-function likePattern(text: string): string {
-  return `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+const allSpecies: Species[] = speciesEntries
+  .map((s) => {
+    const image = speciesImages[s.slug];
+    return {
+      ...s,
+      id: s.slug,
+      depthMinM: s.depthMinM ?? null,
+      depthMaxM: s.depthMaxM ?? null,
+      imageUrl: image?.url ?? null,
+      imageCredit: image ? creditText(image) : null,
+      imageCreditUrl: image?.filePage ?? null,
+    };
+  })
+  .sort((a, b) => a.commonName.localeCompare(b.commonName));
+
+const bySlug = new Map(allSpecies.map((s) => [s.slug, s]));
+
+/** The species that match the filters, by common name. A name search ignores capitals. */
+export function filterSpecies(filters: SpeciesFilters): Species[] {
+  const q = filters.q.trim().toLowerCase();
+  const size = filters.size ? sizeBandRange(filters.size) : null;
+  return allSpecies.filter((s) => {
+    if (q && !s.commonName.toLowerCase().includes(q) && !s.scientificName.toLowerCase().includes(q))
+      return false;
+    if (filters.habitat && !s.habitats.includes(filters.habitat)) return false;
+    if (
+      size &&
+      (s.maxLengthCm < size.minCm || (size.maxCm !== null && s.maxLengthCm >= size.maxCm))
+    )
+      return false;
+    if (filters.status && s.iucnStatus !== filters.status) return false;
+    return true;
+  });
+}
+
+export function allSpeciesCount(): number {
+  return allSpecies.length;
 }
 
 export async function listSpecies(filters: SpeciesFilters): Promise<Species[]> {
-  "use cache";
-  cacheLife("hours");
-
-  const conditions: SQL[] = [];
-  if (filters.q) {
-    const pattern = likePattern(filters.q);
-    conditions.push(
-      or(ilike(species.commonName, pattern), ilike(species.scientificName, pattern))!,
-    );
-  }
-  if (filters.habitat) {
-    conditions.push(sql`${species.habitats} @> ARRAY[${filters.habitat}]::text[]`);
-  }
-  if (filters.size) {
-    const { minCm, maxCm } = sizeBandRange(filters.size);
-    conditions.push(sql`${species.maxLengthCm} >= ${minCm}`);
-    if (maxCm !== null) conditions.push(sql`${species.maxLengthCm} < ${maxCm}`);
-  }
-  if (filters.status) conditions.push(eq(species.iucnStatus, filters.status));
-
-  return getDb()
-    .select()
-    .from(species)
-    .where(conditions.length ? and(...conditions) : undefined)
-    .orderBy(asc(species.commonName));
+  return filterSpecies(filters);
 }
 
 export async function countSpecies(): Promise<number> {
-  "use cache";
-  cacheLife("hours");
-  const [row] = await getDb()
-    .select({ n: sql<number>`count(*)::int` })
-    .from(species);
-  return row?.n ?? 0;
+  return allSpecies.length;
 }
 
 export async function getSpeciesBySlug(slug: string): Promise<Species | null> {
-  "use cache";
-  cacheLife("hours");
-  const [row] = await getDb().select().from(species).where(eq(species.slug, slug)).limit(1);
-  return row ?? null;
+  return bySlug.get(slug) ?? null;
 }
 
-/** Joined rows for the featured months up to and including `upToMonth`, newest first. */
-async function featuresUpTo(upToMonth: string, limit?: number): Promise<FeaturedShark[]> {
-  const query = getDb()
-    .select({ month: sharkOfTheMonth.month, teaser: sharkOfTheMonth.teaser, species })
-    .from(sharkOfTheMonth)
-    .innerJoin(species, eq(sharkOfTheMonth.speciesId, species.id))
-    .where(lte(sharkOfTheMonth.month, upToMonth))
-    .orderBy(desc(sharkOfTheMonth.month));
-  return limit ? query.limit(limit) : query;
+/** The featured months up to and including `upToMonth`, newest first, with their species. */
+export function featuresUpTo(upToMonth: string, limit?: number): FeaturedShark[] {
+  const rows: FeaturedShark[] = [];
+  for (const m of [...featuredMonths].sort((a, b) => b.month.localeCompare(a.month))) {
+    if (m.month > upToMonth) continue;
+    const shark = bySlug.get(m.slug);
+    if (shark) rows.push({ month: m.month, teaser: m.teaser, species: shark });
+    if (limit && rows.length >= limit) break;
+  }
+  return rows;
 }
 
 /**
@@ -88,7 +102,7 @@ export async function getCurrentFeature(): Promise<
   "use cache";
   cacheLife("hours");
   const month = currentFeatureMonth();
-  const [latest] = await featuresUpTo(month, 1);
+  const [latest] = featuresUpTo(month, 1);
   return latest ? { ...latest, isCurrent: latest.month === month } : null;
 }
 
@@ -107,8 +121,7 @@ export async function getHomeFeatures(): Promise<{
   "use cache";
   cacheLife("hours");
   const month = currentFeatureMonth();
-  const rows = await featuresUpTo(month, 4);
-  const [latest, ...rest] = rows;
+  const [latest, ...rest] = featuresUpTo(month, 4);
   return {
     current: latest ? { ...latest, isCurrent: latest.month === month } : null,
     previous: rest,

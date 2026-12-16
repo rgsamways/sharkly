@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { SharkRow } from "@/components/shark-card";
 import { Button } from "@/components/ui/button";
-import { countSpecies, listSpecies } from "@/lib/species";
+import { allSpeciesCount, filterSpecies } from "@/lib/species";
 import {
   HABITATS,
   IUCN_STATUSES,
@@ -12,7 +11,6 @@ import {
   SIZE_BANDS,
   type SpeciesFilters,
 } from "@/lib/species-rules";
-import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "All the sharks",
@@ -45,17 +43,23 @@ export default function SharksPage({ searchParams }: PageProps<"/sharks">) {
           Compare two sharks
         </Link>
       </p>
-      <Suspense fallback={<PageLoading className="mt-8" />}>
+      {/* Until the address is read, show the full list: right for the usual visit with no filters. */}
+      <Suspense fallback={<SharksView filters={NO_FILTERS} />}>
         <Browser searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
+const NO_FILTERS: SpeciesFilters = { q: "", habitat: null, size: null, status: null };
+
 async function Browser({ searchParams }: Pick<PageProps<"/sharks">, "searchParams">) {
-  await connection();
-  const filters = parseSpeciesFilters(await searchParams);
-  const [sharks, total] = await Promise.all([listSpecies(filters), countSpecies()]);
+  return <SharksView filters={parseSpeciesFilters(await searchParams)} />;
+}
+
+function SharksView({ filters }: { filters: SpeciesFilters }) {
+  const sharks = filterSpecies(filters);
+  const total = allSpeciesCount();
   const filtered = Boolean(filters.q || filters.habitat || filters.size || filters.status);
 
   return (

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { speciesEntries, type SpeciesEntry } from "@/content/species";
 import { parseCompare } from "@/lib/compare";
 import { formatLength, habitatLabel, PERSON_CM } from "@/lib/species-rules";
-import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "Compare two sharks",
@@ -27,7 +26,8 @@ export default function ComparePage({ searchParams }: PageProps<"/compare">) {
         </Link>
         .
       </p>
-      <Suspense fallback={<PageLoading className="mt-6" />}>
+      {/* Until the address is read, show the empty chooser: right for a visit with no picks. */}
+      <Suspense fallback={<Form a={null} b={null} note={null} />}>
         <Comparison searchParams={searchParams} />
       </Suspense>
     </main>

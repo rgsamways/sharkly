@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
-import { Suspense } from "react";
 import { FeaturedExtras, FeaturedSharkHero } from "@/components/featured-shark";
 import { LinkButton } from "@/components/link-button";
 import { getCurrentFeature } from "@/lib/species";
-import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "Shark of the Month",
@@ -14,15 +11,12 @@ export const metadata: Metadata = {
 export default function SharkOfTheMonthPage() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<PageLoading />}>
-        <Current />
-      </Suspense>
+      <Current />
     </main>
   );
 }
 
 async function Current() {
-  await connection();
   const feature = await getCurrentFeature();
   if (!feature) {
     return (

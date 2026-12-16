@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { FactCard, MythCard } from "@/components/fact-card";
 import { FACT_TOPICS, parseFactTopic, type FactTopic } from "@/lib/fact-rules";
-import { countFactsByTopic, listFacts } from "@/lib/facts";
-import { PageLoading } from "@/components/page-loading";
+import { factCounts, filterFacts } from "@/lib/facts";
 
 export const metadata: Metadata = {
   title: "Shark facts",
@@ -20,7 +18,8 @@ export default function FactsPage({ searchParams }: PageProps<"/facts">) {
         Short facts, and straight answers to things people say about sharks. Every one lists where
         we found it.
       </p>
-      <Suspense fallback={<PageLoading className="mt-8" />}>
+      {/* Until the address is read, show every fact: right for the usual visit with no topic. */}
+      <Suspense fallback={<LibraryView topic={null} />}>
         <Library searchParams={searchParams} />
       </Suspense>
     </main>
@@ -28,9 +27,12 @@ export default function FactsPage({ searchParams }: PageProps<"/facts">) {
 }
 
 async function Library({ searchParams }: Pick<PageProps<"/facts">, "searchParams">) {
-  await connection();
-  const topic = parseFactTopic(await searchParams);
-  const [entries, counts] = await Promise.all([listFacts(topic), countFactsByTopic()]);
+  return <LibraryView topic={parseFactTopic(await searchParams)} />;
+}
+
+function LibraryView({ topic }: { topic: FactTopic | null }) {
+  const entries = filterFacts(topic);
+  const counts = factCounts();
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
   return (
@@ -42,9 +44,9 @@ async function Library({ searchParams }: Pick<PageProps<"/facts">, "searchParams
         <ul className="mt-6 border-t border-rule">
           {entries.map((entry) =>
             entry.topic === "myths" ? (
-              <MythCard key={entry.id} fact={entry} />
+              <MythCard key={entry.slug} fact={entry} />
             ) : (
-              <FactCard key={entry.id} fact={entry} />
+              <FactCard key={entry.slug} fact={entry} />
             ),
           )}
         </ul>

@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { cacheLife } from "next/cache";
 import { sharkJourneys, type JourneyPoint } from "@/db/journeys-schema";
+import { species } from "@/db/species-schema";
 import { getDb } from "./db";
 
 /*
@@ -20,7 +21,7 @@ function labelNumber(label: string): number {
   return Number(/\d+/.exec(label)?.[0] ?? 0);
 }
 
-export async function getJourneysForSpecies(speciesId: string): Promise<StoredJourney[]> {
+export async function getJourneysForSpecies(slug: string): Promise<StoredJourney[]> {
   "use cache";
   cacheLife("hours");
   const rows = await getDb()
@@ -30,6 +31,7 @@ export async function getJourneysForSpecies(speciesId: string): Promise<StoredJo
       points: sharkJourneys.points,
     })
     .from(sharkJourneys)
-    .where(eq(sharkJourneys.speciesId, speciesId));
+    .innerJoin(species, eq(sharkJourneys.speciesId, species.id))
+    .where(eq(species.slug, slug));
   return rows.sort((a, b) => labelNumber(a.label) - labelNumber(b.label));
 }
