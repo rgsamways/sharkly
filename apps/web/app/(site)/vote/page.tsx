@@ -3,13 +3,13 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { LinkButton } from "@/components/link-button";
 import { Button } from "@/components/ui/button";
+import type { VotingRound } from "@/content/voting";
 import { speciesEntries } from "@/content/species";
+import { getOpenRound } from "@/lib/open-round";
 import { getCurrentUser } from "@/lib/session";
 import { monthLabel } from "@/lib/species-rules";
 import { getMyVote, getTally } from "@/lib/votes";
-import { openRound } from "@/lib/voting";
 import { castVote } from "./actions";
-import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "Vote for the next shark",
@@ -19,16 +19,18 @@ export const metadata: Metadata = {
 export default function VotePage() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<PageLoading />}>
-        <Round />
-      </Suspense>
+      <Round />
     </main>
   );
 }
 
+/**
+ * The heading and the three candidates need nobody's sign-in, so they arrive with the page. Only
+ * the parts that belong to the visitor (their vote button, the counts after they vote, the
+ * invitation to join) load after, and they never move the candidates.
+ */
 async function Round() {
-  await connection();
-  const round = openRound();
+  const round = await getOpenRound();
   if (!round) {
     return (
       <div className="max-w-xl py-12">
@@ -43,12 +45,6 @@ async function Round() {
     );
   }
 
-  const user = await getCurrentUser();
-  const myVote = user ? await getMyVote(user.id, round.month) : null;
-  // The counts are only fetched for someone who has voted, so they cannot sway anyone's choice.
-  const tally = myVote ? await getTally(round.month) : null;
-  const total = tally ? Object.values(tally).reduce((a, b) => a + b, 0) : 0;
-
   return (
     <>
       <p className="font-mono text-sm tracking-widest text-glow uppercase">Club vote</p>
@@ -58,19 +54,37 @@ async function Round() {
       <p className="mt-3 max-w-2xl text-ink-muted">
         Three sharks, one winner. Members vote for the one they most want to meet.
       </p>
+      <Suspense fallback={<Candidates round={round} personal={null} />}>
+        <Personal round={round} />
+      </Suspense>
+    </>
+  );
+}
 
-      {!user && (
-        <div className="mt-6 border-l-2 border-glow bg-surface p-4 sm:p-5">
-          <p className="font-semibold">Join the club to vote. It&apos;s free.</p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <LinkButton href="/join">Join the club</LinkButton>
-            <LinkButton href="/sign-in?next=%2Fvote" variant="ghost">
-              Sign in
-            </LinkButton>
-          </div>
-        </div>
-      )}
+interface PersonalState {
+  signedIn: boolean;
+  myVote: string | null;
+  tally: Record<string, number> | null;
+}
 
+/** The visitor's own state: signed in or not, their vote, and the counts once they have voted. */
+async function Personal({ round }: { round: VotingRound }) {
+  await connection();
+  const user = await getCurrentUser();
+  const myVote = user ? await getMyVote(user.id, round.month) : null;
+  // The counts are only fetched for someone who has voted, so they cannot sway anyone's choice.
+  const tally = myVote ? await getTally(round.month) : null;
+  return <Candidates round={round} personal={{ signedIn: Boolean(user), myVote, tally }} />;
+}
+
+/** The candidates. With no `personal` state yet, they show as plain, readable entries. */
+function Candidates({ round, personal }: { round: VotingRound; personal: PersonalState | null }) {
+  const myVote = personal?.myVote ?? null;
+  const tally = personal?.tally ?? null;
+  const total = tally ? Object.values(tally).reduce((a, b) => a + b, 0) : 0;
+
+  return (
+    <>
       <ol className="mt-8 border-t border-rule">
         {round.candidates.map((slug, i) => {
           const shark = speciesEntries.find((s) => s.slug === slug)!;
@@ -113,7 +127,7 @@ async function Round() {
                     </div>
                   )}
 
-                  {user && (
+                  {personal?.signedIn && (
                     <form action={castVote} className="mt-4">
                       <input type="hidden" name="candidate" value={slug} />
                       <Button
@@ -137,11 +151,25 @@ async function Round() {
         })}
       </ol>
 
-      <p className="mt-6 text-ink-muted">
-        {myVote
-          ? "Thanks for voting! You can change your vote while the round is open."
-          : "The results appear after you vote, so nobody is swayed by the totals."}
-      </p>
+      {personal && !personal.signedIn && (
+        <div className="mt-6 border-l-2 border-glow bg-surface p-4 sm:p-5">
+          <p className="font-semibold">Join the club to vote. It&apos;s free.</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <LinkButton href="/join">Join the club</LinkButton>
+            <LinkButton href="/sign-in?next=%2Fvote" variant="ghost">
+              Sign in
+            </LinkButton>
+          </div>
+        </div>
+      )}
+
+      {personal && (
+        <p className="mt-6 text-ink-muted">
+          {myVote
+            ? "Thanks for voting! You can change your vote while the round is open."
+            : "The results appear after you vote, so nobody is swayed by the totals."}
+        </p>
+      )}
     </>
   );
 }
