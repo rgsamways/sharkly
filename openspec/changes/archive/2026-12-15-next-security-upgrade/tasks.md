@@ -19,6 +19,6 @@
 
 ## 4. Release
 
-- [ ] 4.1 Push the branch and open a pull request (with Robin's go-ahead); verify CI passes and the pull request lists the before and after audit counts and the remaining findings
-- [ ] 4.2 Merge to `main` with Robin's go-ahead (no staging yet; no migration or data load); then check the live pages listed under Migration Plan; verify each loads and the Vercel deployment is the latest
-- [ ] 4.3 Archive the change in its own small pull request and update `docs/roadmap.md`
+- [x] 4.1 Push the branch and open a pull request (with Robin's go-ahead); verify CI passes and the pull request lists the before and after audit counts and the remaining findings
+- [x] 4.2 Merge to `main` with Robin's go-ahead (no staging yet; no migration or data load); then check the live pages listed under Migration Plan; verify each loads and the Vercel deployment is the latest (live pages checked 2026-12-15; a real vote and a real sign-in were not tried)
+- [x] 4.3 Archive the change in its own small pull request and update `docs/roadmap.md`

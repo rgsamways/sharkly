@@ -24,6 +24,7 @@ Change names are the slug in brackets. "Idea" items come from Robin's earlier no
 - [x] 26 more sourced facts (`more-facts`)
 - [x] Whole-fish photos for kitefin and spined pygmy; the hello@sharkly.ca contact address (small pull requests, no change)
 - [x] Journeys map for the white shark, from open DFO data (`shark-journeys`, pull request #30; mako and Greenland follow as `journeys-mako-greenland`)
+- [x] Next.js security upgrade to 16.5.2 (`next-security-upgrade`, pull request #34)
 
 ## The plan: Deep redesign and new features
 
@@ -34,7 +35,7 @@ Planned in `docs/` the BMAD way (`docs/workflow.md`): `brief.md`, `requirements.
 - [x] BMAD workflow, commands, staging decision (pull request #31).
 - [x] Planning documents (pull request #32).
 - [x] Archive `shark-journeys` (pull request #33).
-- [ ] Next.js security upgrade (`next-security-upgrade`): 16.4.3 to 16.5.2, which fixes seven advisories published 2026-12-15. **In progress.**
+- [x] Next.js security upgrade (`next-security-upgrade`, pull request #34): 16.4.3 to 16.5.2, fixing the eight advisories published 2026-12-15; audit 22 findings down to 3 moderate.
 - [ ] Staging set up (`staging-setup`): Vercel settings and a staging database or content-only staging (decision 0002). Needs Robin's go-ahead. Staging is never indexed (R-11).
 - [ ] `readme-and-dns-notes`: commit or delete `docs/sharkly.ca.zone`.
 
