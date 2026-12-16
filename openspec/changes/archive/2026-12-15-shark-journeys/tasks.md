@@ -25,5 +25,5 @@
 
 - [x] 4.1 Check the white shark profile and `/credits` at 360px wide: no sideways scrolling, map and text readable, any control at least 44px; verify with the browser script in `C:/tmp/cdp.mjs` or by eye on a phone
 - [x] 4.2 Run the same checks as CI (`pnpm format:check`, `typecheck`, `lint`, `test`, `build`); verify all pass
-- [ ] 4.3 Run the migration and then the journey loader against the production database as separate commands before merging; verify the white shark map and credit on sharkly.ca after the deploy
-- [ ] 4.4 Follow-up pull request (not this change): load mako and Greenland the same way and check each profile; verify each map and the credits entry appear
+- [x] 4.3 Run the migration and then the journey loader against the production database as separate commands before merging; verify the white shark map and credit on sharkly.ca after the deploy
+- [ ] 4.4 Follow-up pull request (not this change): load mako and Greenland the same way and check each profile; verify each map and the credits entry appear (not done here: moved to the roadmap as `journeys-mako-greenland`)

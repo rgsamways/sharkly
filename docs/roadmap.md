@@ -23,10 +23,7 @@ Change names are the slug in brackets. "Idea" items come from Robin's earlier no
 - [x] Members delete their own account (`delete-account`)
 - [x] 26 more sourced facts (`more-facts`)
 - [x] Whole-fish photos for kitefin and spined pygmy; the hello@sharkly.ca contact address (small pull requests, no change)
-
-## In progress
-
-- [ ] **Shark journeys, white shark first** (`shark-journeys`). Merged (pull request #30) and live: the great white shark page shows the DFO credit. Left: tick task 4.3 and archive in its own small pull request. [assumption: the production migration and seed were run before the merge; check the page shows the map.]
+- [x] Journeys map for the white shark, from open DFO data (`shark-journeys`, pull request #30; mako and Greenland follow as `journeys-mako-greenland`)
 
 ## The plan: Deep redesign and new features
 
@@ -36,7 +33,8 @@ Planned in `docs/` the BMAD way (`docs/workflow.md`): `brief.md`, `requirements.
 
 - [ ] BMAD workflow, commands, staging decision (pull request #31, open).
 - [ ] Planning documents (this pull request): not an OpenSpec change.
-- [ ] Archive `shark-journeys` (its own small pull request), then `readme-and-dns-notes`: commit or delete `docs/sharkly.ca.zone`.
+- [x] Archive `shark-journeys` (this pull request).
+- [ ] `readme-and-dns-notes`: commit or delete `docs/sharkly.ca.zone`.
 - [ ] Staging set up (`staging-setup`): Vercel settings and a staging database or content-only staging (decision 0002). Needs Robin's go-ahead. Staging is never indexed (R-11).
 - [ ] Next.js security upgrade (`next-security-upgrade`): 16.4.3 prints a known-vulnerability notice. [decision: Robin]
 
