@@ -9,6 +9,11 @@ The system SHALL send the home page, every shark's profile, Shark of the Month, 
 - **WHEN** a visitor opens a shark's profile
 - **THEN** the shark's name, summary, facts and sources are in the first response the server sends, not added to the page later
 
+#### Scenario: The vote page
+
+- **WHEN** anyone opens the vote page while a round is open
+- **THEN** the heading and the three candidates are in the first response, and only the visitor's own parts (their vote button, the counts after they have voted, the invitation to join) load afterwards, without moving the candidates
+
 #### Scenario: Database unavailable
 
 - **WHEN** the database is down or slow and a visitor opens a shark's profile

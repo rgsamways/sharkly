@@ -18,6 +18,8 @@
 - [x] 3.4 `/sharks`, `/facts`, `/compare`: put only the address-dependent results inside the small boundary; heading, intro, filter form and topic list stay outside; verify a filtered address still shows the correct count and the 360px layout, and a filter with no results still shows its message
 - [x] 3.5 `/vote`, `/account`, `/delete-account`: keep per-visitor, use `PageLoading` (carried from the `quiet-loading-placeholder` branch); verify a signed-out visitor still cannot vote and the vote page still shows the candidates
 
+- [x] 3.6 Follow-up after Robin said the vote page is where he sees the wait most: `/vote` shows its heading and candidates at once (built ahead, hourly), and only the visitor's own parts load after; verify signed-out shows the join invitation below the list, signed-in voting still works, and the candidates never move
+
 ## 4. Checks
 
 - [x] 4.1 `pnpm format:check` (with `--end-of-line auto`), typecheck, lint, test, build; verify the build needs no database for the content pages (build with `DATABASE_URL` unset and see that it still succeeds for them)
