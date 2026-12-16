@@ -36,7 +36,7 @@
 - [x] 5.2 Run the 360px script over every page and save `C:\tmp\deep-theme\after.json`; verify no sideways scrolling, one `h1` on every page, no tap target under 44px except inline text links in running text, and no console errors
 - [x] 5.3 With Docker and the dev server (port 3500), try a real sign-in, a real vote and the quiz to the end with a test account on Robin's own address; verify each works end to end
 - [x] 5.4 Check keyboard use on three pages (skip link, menu, filter, focus ring visible); verify focus never gets lost or hidden
-- [ ] 5.5 Show Robin screenshots at 360px and a wide screen (home, all the sharks, a profile, facts, vote) and the glow; verify he is happy with the glow softness and the photo change before any push
+- [x] 5.5 Show Robin screenshots at 360px and a wide screen (home, all the sharks, a profile, facts, vote) and the glow; verify he is happy with the glow softness and the photo change before any push
 
 ## 6. Release
 
