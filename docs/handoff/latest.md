@@ -1,5 +1,7 @@
 # Handoff — latest
 
+> **PROJECT ON HOLD until the new year (Robin's budget).** The site is in a good, stable state: everything is merged and live, nothing is half-built on `main`. Do not start work until Robin says to restart. Cost and size notes are in the private file `C:\dev\transfers\cost-cleanup.md` (section "Sharkly: budget and what is left").
+
 **Date:** 2026-12-16 (just after midnight, finishing the 2026-12-15 session). Checked against `git log`, `openspec list`, pull requests #36, #37 and #38 and the live site (`https://sharkly.ca/`, a profile, a 404, `robots.txt`: indexing allowed) before writing.
 
 ## Done this session
@@ -13,7 +15,7 @@
 
 ## Current state
 
-- **`main`** has both changes and is live. Archive pull request (this one) archives `deep-theme` and `fast-pages` (including its vote follow-up) and syncs their specs (`deep-look`, `site-chrome`, `species-photos`, `page-speed`; `sparkle-flair` retired).
+- **`main`** has both changes and is live. Archive pull request #39 (merged at the end of the session) archives `deep-theme` and `fast-pages` (including its vote follow-up) and syncs their specs (`deep-look`, `site-chrome`, `species-photos`, `page-speed`; `sparkle-flair` retired).
 - **Content now goes live on deploy.** Edit `content/species.ts` or `content/facts.ts`, merge to `main`, done. No production data step is needed for the pages. `pnpm seed:content` is only still needed when a species is added, so journeys and votes can point at its database row.
 - **`staging-setup`** branch: 2 local commits, **not pushed** (change written, `vercel.json`, workflow notes). No staging branch or database exists. Written before the Deep look; rebase onto `main` first.
 - **`journeys-guide`** branch: approved proposal, **not pushed**, parked. Rebase onto `main`; restyle in the Deep look.
@@ -23,10 +25,10 @@
 - **Resend:** quota used up, so sign-in emails are blocked until it resets or Robin upgrades. Do not turn on pay-as-you-go without Robin's word. Password sign-in does not need email.
 - A local test account exists in the local dev database only.
 
-## Next step
+## Next step (when Robin restarts, not before)
 
-1. Merge the archive pull request (Robin's go-ahead).
-2. Robin looks at the live site on a real phone and says what feels off.
+1. Robin looks at the live site on a real phone and says what feels off. Fix that first (small).
+2. Decide what to spend on. Suggested order, cheapest and most visible first: `about-and-credits`, `compare-three`, `depth-strip`, then `glossary`. Ask Robin for a budget for the session before starting.
 3. Finish `staging-setup` before any change that touches the database (needs Robin signed in to the personal Vercel account).
 4. Then `depth-strip`, `compare-three`, `journeys-guide` (rebase and restyle), `about-and-credits`, then the content features.
 
