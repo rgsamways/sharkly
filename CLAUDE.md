@@ -5,7 +5,7 @@ Sharkly (sharkly.ca) is a public site about sharks: a species database, a fact l
 ## Read first, every session
 
 1. `docs/handoff/latest.md`: where things stand and the next step.
-2. `docs/roadmap.md`: what's built and what's next.
+2. `docs/roadmap.md`: what's built and what's next. Then `docs/workflow.md`: how we work.
 3. `openspec/config.yaml`: project context and the rules every proposal and task list must follow.
 4. `README.md`: how to run it, the content files, and the "before going public" list.
 5. The spec in `openspec/specs/<capability>/` for whatever you are about to touch.
@@ -14,7 +14,9 @@ Notes in these files can be out of date. Before trusting a claim about the live 
 
 ## The approach
 
-OpenSpec for every change, one small change at a time. No heavier planning set (no BMAD documents); `docs/roadmap.md` holds the order of work, and Robin adds to it.
+**BMAD's planning, OpenSpec's change loop** (see `docs/workflow.md`, decision 0001). The plan lives in `docs/` (brief, requirements, architecture, UX patterns, roadmap, decision records); every change is one small OpenSpec change. `docs/roadmap.md` holds the order of work, and Robin adds to it. Plans change on paper first: a new idea goes into `docs/requirements.md` and the roadmap with Robin's OK, never quietly built around.
+
+Commands: `/plan-next`, `/build`, `/review`, `/handoff` (in `.claude/commands/`), on top of the `/opsx:*` ones.
 
 For anything with a new look or screen: **show a mockup first and get Robin's OK before building.** Static mockups live in `docs/design/mockups/`; a quick one-off can be built in a scratch folder outside the repo.
 
@@ -22,9 +24,9 @@ The loop for each change:
 
 1. Propose with `/opsx:propose` (proposal, specs, design, tasks). Robin approves before any code.
 2. Build with `/opsx:apply`, on a branch named after the change.
-3. CI passes, then a pull request, then merge to `main`, which deploys to Vercel.
+3. CI passes, then a pull request. Merge into `staging` and check the change there (360px). Then promote `staging` to `main`, which deploys to Vercel. (Staging is decided but not set up yet: see `docs/decisions/0002-staging-branch.md`. Until it is, merge to `main` as before, with Robin's go-ahead.)
 4. Archive with `/opsx:archive` (its own small pull request), and update `docs/roadmap.md`.
-5. At the end of a session, update `docs/handoff/latest.md`.
+5. At the end of a session, run `/handoff`.
 
 ## Hard rules
 
@@ -55,7 +57,7 @@ Next.js 16 differs from your training data: read `apps/web/node_modules/next/dis
 
 ## Where things are
 
-- Hosting: Vercel project `sharkly` in the personal scope `rgsamways-2212s-projects` (hobby plan, non-commercial only; move to Pro before earning money). Only `main` builds. Deploy from CLI with `--scope rgsamways-2212s-projects` if needed.
+- Hosting: Vercel project `sharkly` in the personal scope `rgsamways-2212s-projects` (hobby plan, non-commercial only; move to Pro before earning money). Only `main` builds (`staging` will too once set up; see decision 0002). Deploy from CLI with `--scope rgsamways-2212s-projects` if needed.
 - Database: Railway project `sharkly`, Postgres, reached through its public TCP proxy. Read the password with `railway variables --service Postgres --kv`; never print it.
 - DNS: Cloudflare (nameservers `dahlia` and `theo`, verified 2026-12-15), DNS only. `docs/sharkly.ca.zone` is the import file. Mail to `hello@sharkly.ca` routes through Cloudflare Email Routing. Resend sends, domain verified.
 - Content: `apps/web/content/*.ts` (species, facts, photos, quiz, voting, site settings). Load with `pnpm --filter @sharkly/web seed:content`.

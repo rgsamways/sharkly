@@ -26,12 +26,23 @@ Change names are the slug in brackets. "Idea" items come from Robin's earlier no
 
 ## In progress
 
-- [ ] **Shark journeys, white shark first.** A map of tagged white shark routes on the species page, from Fisheries and Oceans Canada open data (`shark-journeys`). Built, tested locally and in pull request #30 (CI green); not live until the production migration and data load, then the merge. See `openspec/changes/shark-journeys/`.
+- [ ] **Shark journeys, white shark first** (`shark-journeys`). Merged (pull request #30) and live: the great white shark page shows the DFO credit. Left: tick task 4.3 and archive in its own small pull request. [assumption: the production migration and seed were run before the merge; check the page shows the map.]
+- [ ] **Journeys guide** (`journeys-guide`). Proposal drafted (0 of 14 tasks), untracked; needs Robin's approval.
+
+## The plan: Deep redesign and new features
+
+Planned in `docs/` the BMAD way (`docs/workflow.md`), from the design folder `c:\dev\sharkly-design` (mockup, researched data, notes). Planning documents still to write: `brief.md`, `requirements.md`, `architecture.md`, `ux-patterns.md`. The order below is provisional until Robin approves the plan.
+
+- [ ] Planning documents from the design folder (`deep-plan`): not a code change.
+- [ ] Staging branch set up (`staging-setup`): needs Robin's go-ahead for the Vercel settings and a decision on the database (decision 0002).
+- [ ] Next.js security upgrade (`next-security-upgrade`): 16.4.3 prints a known-vulnerability notice. [decision: Robin]
+- [ ] Deep foundation (`deep-foundation`): tokens in Tailwind `@theme`, shared header, footer, search, sunlight glow, on existing pages.
+- [ ] Features, roughly by value, one change each: glossary, dive explorer, journeys timeline and follow-a-shark (new additive table for depth series), ocean zones, Sharks of Canada and currents, evolution, anatomy, tracker explainer, games and life list, neighbours and cousins, cages and tags. All need their content reviewed by Robin first.
 
 ## Next, in the order I'd suggest
 
 - [ ] Mako and Greenland shark journeys, same method, after white shark ships (`journeys-mako-greenland`). Mako data 2011 to 2013 and Greenland 2006 to 2009 are finished datasets; not yet read for date-line crossings or file layout.
-- [ ] Housekeeping: update the README "Before going public" list (contact email and indexing are done), and commit or delete `docs/sharkly.ca.zone` (`readme-and-dns-notes`). Small; may not need a full change.
+- [ ] Housekeeping: commit or delete `docs/sharkly.ca.zone` (`readme-and-dns-notes`). The README list is now updated. Small; may not need a full change.
 - [ ] Read-through of content: the privacy and terms drafts, and the medium-confidence facts in `content/facts.ts`. Robin's job, not a build. [decision: Robin]
 
 ## Ideas, not yet proposed
