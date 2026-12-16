@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function SharkOfTheMonthPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface-2" />}>
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <Suspense fallback={<div className="h-96 bg-surface" />}>
         <Current />
       </Suspense>
     </main>
@@ -26,8 +26,10 @@ async function Current() {
   if (!feature) {
     return (
       <div className="mx-auto max-w-xl py-12 text-center">
-        <h1 className="font-display text-4xl font-semibold">Our first shark is coming soon</h1>
-        <p className="mt-3 text-lg text-muted">
+        <h1 className="text-title leading-none font-semibold tracking-[-0.04em]">
+          Our first shark is coming soon
+        </h1>
+        <p className="mt-4 text-lg text-ink-muted">
           Every month we pick one shark and tell you everything good about it. While you wait, meet
           them all.
         </p>
@@ -39,7 +41,7 @@ async function Current() {
   }
   return (
     <>
-      <FeaturedSharkHero feature={feature} isCurrent={feature.isCurrent} heading="h1" />
+      <FeaturedSharkHero feature={feature} isCurrent={feature.isCurrent} heading="h1" showPhoto />
       <FeaturedExtras feature={feature} />
     </>
   );

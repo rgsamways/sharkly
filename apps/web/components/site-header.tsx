@@ -3,28 +3,25 @@ import { Suspense } from "react";
 import { site } from "@/content/site";
 import { HeaderAccount, SignedOutLinks } from "./header-account";
 import { DesktopNav, MobileMenu } from "./site-nav";
-import { Sparkle } from "./sparkle";
 
 /**
- * One row: the menu button (phones), the logo, the main pages (wide screens) and the account
- * buttons. It stays at the top of the screen while the page scrolls.
+ * One row: the menu button (phones), the wordmark, the main pages (wide screens) and the account
+ * buttons. It stays at the top of the screen while the page scrolls, and is only lightly tinted so
+ * the sunlight glow shows through at the top of the page.
  */
 export function SiteHeader() {
+  const lead = site.name.slice(0, -2);
+  const tail = site.name.slice(-2);
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5 sm:px-6 md:gap-4">
+    <header className="sticky top-0 z-40 border-b border-rule bg-bg/80 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-1 sm:px-6 lg:gap-4">
         <MobileMenu items={site.nav} />
-        {/* A block-level box, so the focus outline is a tidy rectangle around the logo only. */}
         <Link
           href="/"
-          className="inline-flex items-center rounded-lg px-1 font-display text-2xl font-semibold text-accent"
+          className="inline-flex min-h-11 items-center font-display text-2xl font-bold tracking-tighter text-ink no-underline"
         >
-          <span aria-hidden>🦈&nbsp;</span>
-          <span className="relative inline-block pr-3">
-            <span className="logo-shimmer">{site.name}</span>
-            <Sparkle size={11} className="-top-0.5 right-0" delay={0.4} />
-            <Sparkle size={6} tone="accent" className="top-3.5 -right-1" delay={1.6} duration={3} />
-          </span>
+          {lead}
+          <span className="text-glow">{tail}</span>
         </Link>
         <DesktopNav items={site.nav} />
         <div className="ml-auto">

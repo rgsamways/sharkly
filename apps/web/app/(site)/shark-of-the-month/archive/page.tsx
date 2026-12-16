@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { SharkPicture } from "@/components/shark-picture";
 import { LinkButton } from "@/components/link-button";
 import { listArchive } from "@/lib/species";
 import { monthLabel } from "@/lib/species-rules";
@@ -14,10 +13,12 @@ export const metadata: Metadata = {
 
 export default function ArchivePage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-display text-4xl font-semibold">Past sharks of the month</h1>
-      <p className="mt-2 text-lg text-muted">Every shark we have featured, newest first.</p>
-      <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-surface-2" />}>
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="text-title leading-none font-semibold tracking-[-0.04em]">
+        Past sharks of the month
+      </h1>
+      <p className="mt-4 text-lg text-ink-muted">Every shark we have featured, newest first.</p>
+      <Suspense fallback={<div className="mt-8 h-64 bg-surface" />}>
         <Entries />
       </Suspense>
     </main>
@@ -29,9 +30,9 @@ async function Entries() {
   const entries = await listArchive();
   if (entries.length === 0) {
     return (
-      <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
+      <div className="mt-8 border-y border-rule py-8">
         <p className="font-semibold">Nothing here yet.</p>
-        <p className="mt-1 text-muted">Our first Shark of the Month is on its way.</p>
+        <p className="mt-1 text-ink-muted">Our first Shark of the Month is on its way.</p>
         <div className="mt-4">
           <LinkButton href="/sharks" variant="ghost">
             Browse all the sharks
@@ -41,33 +42,20 @@ async function Entries() {
     );
   }
   return (
-    <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+    <ol className="mt-8 border-t border-rule">
       {entries.map(({ month, teaser, species: shark }) => (
-        <li key={month}>
-          <Link
-            href={`/sharks/${shark.slug}`}
-            className="flex h-full gap-4 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent"
-          >
-            <div className="w-28 shrink-0 sm:w-32">
-              <SharkPicture
-                name={shark.commonName}
-                slug={shark.slug}
-                imageUrl={shark.imageUrl}
-                imageCredit={null}
-                width={500}
-                compact
-              />
-            </div>
-            <div>
-              <p className="text-xs font-bold tracking-wide text-highlight uppercase">
-                {monthLabel(month)}
-              </p>
-              <h2 className="font-display text-xl font-semibold">{shark.commonName}</h2>
-              <p className="text-sm text-muted">{teaser}</p>
-            </div>
+        <li key={month} className="border-b border-rule">
+          <Link href={`/sharks/${shark.slug}`} className="group block py-5 text-ink no-underline">
+            <span className="font-mono text-xs tracking-widest text-glow uppercase">
+              {monthLabel(month)}
+            </span>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight group-hover:text-glow">
+              {shark.commonName}
+            </h2>
+            <span className="block max-w-xl text-ink-muted">{teaser}</span>
           </Link>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }

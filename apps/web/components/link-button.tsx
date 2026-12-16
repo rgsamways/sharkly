@@ -2,11 +2,11 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 border px-5 font-mono text-sm tracking-wider whitespace-nowrap uppercase no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants = {
-  primary: "shine bg-accent text-accent-fg hover:opacity-90",
-  ghost: "border border-line-strong text-fg hover:border-fg",
+  primary: "border-glow bg-glow text-on-glow hover:border-ink hover:bg-ink",
+  ghost: "border-glow bg-transparent text-glow hover:bg-glow hover:text-on-glow",
 } as const;
 
 type Variant = keyof typeof variants;

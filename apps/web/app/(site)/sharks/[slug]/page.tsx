@@ -36,27 +36,23 @@ export default async function SharkProfilePage({ params }: PageProps<"/sharks/[s
   const { slug } = await params;
   if (!speciesEntries.some((s) => s.slug === slug)) notFound();
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-        <Link
-          href="/sharks"
-          className="inline-flex min-h-11 items-center underline underline-offset-4"
-        >
+        <Link href="/sharks" className={textLink}>
           All the sharks
         </Link>
-        <Link
-          href={`/compare?a=${slug}`}
-          className="inline-flex min-h-11 items-center underline underline-offset-4"
-        >
+        <Link href={`/compare?a=${slug}`} className={textLink}>
           Compare with another shark
         </Link>
       </p>
-      <Suspense fallback={<div className="mt-6 h-96 animate-pulse rounded-2xl bg-surface-2" />}>
+      <Suspense fallback={<div className="mt-6 h-96 bg-surface" />}>
         <Profile slug={slug} />
       </Suspense>
     </main>
   );
 }
+
+const textLink = "inline-flex min-h-11 items-center text-glow underline underline-offset-4";
 
 async function Profile({ slug }: { slug: string }) {
   await connection();
@@ -76,10 +72,12 @@ async function Profile({ slug }: { slug: string }) {
 
   return (
     <article className="mt-4">
-      <h1 className="font-display text-4xl font-semibold">{shark.commonName}</h1>
-      <p className="italic text-muted">{shark.scientificName}</p>
+      <h1 className="text-title leading-none font-semibold tracking-[-0.04em] [overflow-wrap:anywhere]">
+        {shark.commonName}
+      </h1>
+      <p className="mt-3 text-lg text-ink-muted italic">{shark.scientificName}</p>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-2">
+      <div className="mt-8 grid items-start gap-8 md:grid-cols-[1.3fr_1fr]">
         <SharkPicture
           name={shark.commonName}
           slug={shark.slug}
@@ -88,12 +86,12 @@ async function Profile({ slug }: { slug: string }) {
           imageCreditUrl={shark.imageCreditUrl}
           priority
         />
-        <div className="rounded-2xl border border-line bg-surface p-5">
-          <h2 className="font-display text-xl font-semibold">Size, compared with you</h2>
+        <div className="border-t border-rule pt-4">
+          <h2 className="text-xl font-semibold">Size, compared with you</h2>
           <div className="mt-3">
             <SizeBar name={shark.commonName} lengthCm={shark.maxLengthCm} />
           </div>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 font-mono text-sm text-ink-muted">
             {sizeBandLabel(sizeBand(shark.maxLengthCm))}. Grows up to about{" "}
             {formatLength(shark.maxLengthCm)}.
           </p>
@@ -102,8 +100,8 @@ async function Profile({ slug }: { slug: string }) {
 
       <section className="mt-8 max-w-2xl">
         <p className="text-lg">{shark.summary}</p>
-        <div className="mt-4 rounded-xl border-l-4 border-highlight bg-surface-2 p-4">
-          <h2 className="text-sm font-bold tracking-wide text-highlight uppercase">
+        <div className="mt-6 border-l-2 border-glow pl-4">
+          <h2 className="font-mono text-xs font-normal tracking-widest text-glow uppercase">
             The weird bit
           </h2>
           <p className="mt-1">{shark.weirdBit}</p>
@@ -111,20 +109,20 @@ async function Profile({ slug }: { slug: string }) {
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-2xl font-semibold">Quick facts</h2>
-        <dl className="mt-3 grid gap-4 sm:grid-cols-2">
+        <h2 className="text-heading font-semibold">Quick facts</h2>
+        <dl className="mt-4 border-t border-rule">
           <Fact term="Where it lives">
             {shark.habitats.map(habitatLabel).join(", ")}
-            {depth && <span className="block text-sm text-muted">{depth}</span>}
+            {depth && <span className="block text-sm text-ink-muted">{depth}</span>}
           </Fact>
           <Fact term="What it eats">{shark.diet}</Fact>
           <Fact term="How worried are we?">
             <ConservationLabel code={shark.iucnStatus} />
-            <span className="mt-1 block text-sm text-muted">
+            <span className="mt-1 block text-sm text-ink-muted">
               Assessed in {shark.iucnAssessedYear} by the{" "}
               <a
                 href={shark.iucnSourceUrl}
-                className="underline underline-offset-4"
+                className="text-glow underline underline-offset-4"
                 rel="noopener noreferrer"
               >
                 IUCN Red List
@@ -145,13 +143,13 @@ async function Profile({ slug }: { slug: string }) {
       )}
 
       <section className="mt-8">
-        <h2 className="font-display text-2xl font-semibold">Where we got this</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5">
+        <h2 className="text-heading font-semibold">Where we got this</h2>
+        <ul className="mt-2 list-disc pl-5 marker:text-ink-muted">
           {shark.sources.map((source) => (
             <li key={source.url}>
               <a
                 href={source.url}
-                className="underline underline-offset-4"
+                className="inline-flex min-h-11 items-center text-glow underline underline-offset-4"
                 rel="noopener noreferrer"
               >
                 {source.label}
@@ -166,9 +164,9 @@ async function Profile({ slug }: { slug: string }) {
 
 function Fact({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4">
-      <dt className="text-sm text-muted">{term}</dt>
-      <dd className="mt-1 font-semibold">{children}</dd>
+    <div className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+      <dt className="font-mono text-xs tracking-widest text-ink-muted uppercase">{term}</dt>
+      <dd className="max-w-2xl font-semibold">{children}</dd>
     </div>
   );
 }

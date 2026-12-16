@@ -14,16 +14,13 @@ export function ConservationLabel({ code }: { code: string }) {
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
       <span aria-hidden className="inline-flex gap-0.5">
         {[1, 2, 3, 4, 5].map((n) => (
-          <span
-            key={n}
-            className={`h-2.5 w-2 rounded-sm ${n <= level ? "bg-highlight" : "bg-surface-3"}`}
-          />
+          <span key={n} className={`h-2.5 w-2 ${n <= level ? "bg-glow" : "bg-rule"}`} />
         ))}
-        {level === 0 && <span className="ml-1 text-xs font-bold text-muted">?</span>}
+        {level === 0 && <span className="ml-1 text-xs font-bold text-ink-muted">?</span>}
       </span>
       <span>
         <span className="font-semibold">{plain}</span>{" "}
-        <span className="text-muted">({official})</span>
+        <span className="text-ink-muted">({official})</span>
       </span>
     </span>
   );

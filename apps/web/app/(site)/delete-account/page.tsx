@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Delete your account", robots: { inde
 
 export default function DeleteAccountPage({ searchParams }: PageProps<"/delete-account">) {
   return (
-    <main className="mx-auto w-full max-w-xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface-2" />}>
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-xl px-4 py-8 sm:px-6 sm:py-12">
+      <Suspense fallback={<div className="h-64 bg-surface-2" />}>
         <Confirmation searchParams={searchParams} />
       </Suspense>
     </main>
@@ -25,9 +25,9 @@ async function Confirmation({ searchParams }: Pick<PageProps<"/delete-account">,
 
   if (!token) {
     return (
-      <div className="rounded-xl border border-line bg-surface p-5 sm:p-8">
-        <h1 className="font-display text-3xl font-semibold">This link isn&apos;t valid</h1>
-        <p className="mt-3 text-muted">
+      <div className="border border-rule bg-surface p-5 sm:p-8">
+        <h1 className="text-title font-semibold">This link isn&apos;t valid</h1>
+        <p className="mt-3 text-ink-muted">
           Ask for a new one from your account page. Nothing has been deleted.
         </p>
         <div className="mt-5">
@@ -41,9 +41,9 @@ async function Confirmation({ searchParams }: Pick<PageProps<"/delete-account">,
   if (!user) {
     const back = `/delete-account?token=${encodeURIComponent(token)}`;
     return (
-      <div className="rounded-xl border border-line bg-surface p-5 sm:p-8">
-        <h1 className="font-display text-3xl font-semibold">Sign in to continue</h1>
-        <p className="mt-3 text-muted">
+      <div className="border border-rule bg-surface p-5 sm:p-8">
+        <h1 className="text-title font-semibold">Sign in to continue</h1>
+        <p className="mt-3 text-ink-muted">
           To delete your account, sign in first. We&rsquo;ll bring you straight back here. Nothing
           has been deleted.
         </p>
@@ -55,8 +55,8 @@ async function Confirmation({ searchParams }: Pick<PageProps<"/delete-account">,
   }
 
   return (
-    <div className="rounded-xl border border-bad/40 bg-surface p-5 sm:p-8">
-      <h1 className="font-display text-3xl font-semibold">Delete your account?</h1>
+    <div className="border border-bad/40 bg-surface p-5 sm:p-8">
+      <h1 className="text-title font-semibold">Delete your account?</h1>
       <p className="mt-3">
         You&rsquo;re signed in as <strong className="break-all">{user.email}</strong>. If you
         continue, we will permanently remove:
@@ -67,13 +67,13 @@ async function Confirmation({ searchParams }: Pick<PageProps<"/delete-account">,
         <li>your sign-in records</li>
         <li>your votes</li>
       </ul>
-      <p className="mt-3 text-muted">
+      <p className="mt-3 text-ink-muted">
         This can&rsquo;t be undone. You&rsquo;re welcome to join again later with a fresh account.
       </p>
       <div className="mt-6">
         <ConfirmDelete token={token} />
       </div>
-      <p className="mt-6 text-sm text-muted">
+      <p className="mt-6 text-sm text-ink-muted">
         Changed your mind? Just close this page, or{" "}
         <Link href="/account" className="underline underline-offset-4">
           go back to your account

@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 
 export default function FactsPage({ searchParams }: PageProps<"/facts">) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-display text-4xl font-semibold">Shark facts</h1>
-      <p className="mt-2 text-lg text-muted">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="text-title leading-none font-semibold tracking-[-0.04em]">Shark facts</h1>
+      <p className="mt-4 text-lg text-ink-muted">
         Short facts, and straight answers to things people say about sharks. Every one lists where
         we found it.
       </p>
-      <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-surface-2" />}>
+      <Suspense fallback={<div className="mt-8 h-64 bg-surface" />}>
         <Library searchParams={searchParams} />
       </Suspense>
     </main>
@@ -36,11 +36,9 @@ async function Library({ searchParams }: Pick<PageProps<"/facts">, "searchParams
     <>
       <TopicChoices current={topic} counts={counts} total={total} />
       {entries.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-line bg-surface p-6">
-          Nothing here yet. Check back soon.
-        </p>
+        <p className="mt-8 border-y border-rule py-8">Nothing here yet. Check back soon.</p>
       ) : (
-        <ul className="mt-6 space-y-4">
+        <ul className="mt-6 border-t border-rule">
           {entries.map((entry) =>
             entry.topic === "myths" ? (
               <MythCard key={entry.id} fact={entry} />
@@ -80,14 +78,14 @@ function TopicChoices({
             <Link
               href={c.href}
               aria-current={c.active ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm whitespace-nowrap ${
+              className={`inline-flex min-h-11 items-center gap-1.5 border px-4 font-mono text-sm tracking-wider whitespace-nowrap uppercase no-underline ${
                 c.active
-                  ? "border-accent bg-accent font-bold text-accent-fg"
-                  : "border-line-strong bg-surface hover:border-fg"
+                  ? "border-glow bg-glow font-bold text-on-glow"
+                  : "border-edge text-ink hover:border-glow"
               }`}
             >
               {c.label}
-              <span className={c.active ? "opacity-80" : "text-muted"}>{c.count}</span>
+              <span className={c.active ? "" : "text-ink-muted"}>{c.count}</span>
             </Link>
           </li>
         ))}

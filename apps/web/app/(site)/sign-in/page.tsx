@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Sign in", robots: { index: false } }
 
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
-    <main className="px-4 py-8 sm:px-6 sm:py-12">
+    <main id="main" tabIndex={-1} className="px-4 py-8 sm:px-6 sm:py-12">
       <Suspense fallback={<SignInForm />}>
         <SignIn searchParams={searchParams} />
       </Suspense>

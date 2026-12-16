@@ -21,7 +21,7 @@ const MESSAGES: Record<string, { title: string; body: string }> = {
 
 export default function CheckEmailPage({ searchParams }: PageProps<"/check-email">) {
   return (
-    <main className="px-4 py-12 sm:px-6 sm:py-16">
+    <main id="main" tabIndex={-1} className="px-4 py-12 sm:px-6 sm:py-16">
       <Suspense fallback={null}>
         <Message searchParams={searchParams} />
       </Suspense>
@@ -34,12 +34,12 @@ async function Message({ searchParams }: Pick<PageProps<"/check-email">, "search
   const kind = typeof raw.kind === "string" && raw.kind in MESSAGES ? raw.kind : "sign-in";
   const message = MESSAGES[kind]!;
   return (
-    <div className="mx-auto max-w-md text-center">
-      <div className="mx-auto mb-6 grid size-[72px] place-items-center rounded-full border-2 border-highlight text-highlight">
+    <div className="mx-auto max-w-md">
+      <div className="mb-6 grid size-[72px] place-items-center border-2 border-glow text-glow">
         <Mail className="size-8" aria-hidden />
       </div>
-      <h1 className="font-display text-3xl font-semibold">{message.title}</h1>
-      <p className="mt-3 text-muted">{message.body}</p>
+      <h1 className="text-title font-semibold">{message.title}</h1>
+      <p className="mt-3 text-ink-muted">{message.body}</p>
     </div>
   );
 }
