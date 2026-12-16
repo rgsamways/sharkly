@@ -18,9 +18,9 @@ function afterSignIn(next: string): string {
 
 function Card({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-md rounded-xl border border-line bg-surface p-5 sm:p-8">
-      <h1 className="font-display text-3xl leading-tight font-semibold">{title}</h1>
-      {intro ? <p className="mt-2 mb-6 text-muted">{intro}</p> : <div className="mb-6" />}
+    <div className="mx-auto w-full max-w-md border border-rule bg-surface p-5 sm:p-8">
+      <h1 className="text-title font-semibold">{title}</h1>
+      {intro ? <p className="mt-2 mb-6 text-ink-muted">{intro}</p> : <div className="mb-6" />}
       {children}
     </div>
   );
@@ -42,7 +42,7 @@ function Field({
   const id = useId();
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-sm font-semibold">
+      <Label htmlFor={id} className="font-mono text-sm tracking-wide uppercase">
         {label}
       </Label>
       <Input
@@ -53,7 +53,7 @@ function Field({
         required
         className="h-11 text-base"
       />
-      {hint && <p className="text-sm text-muted">{hint}</p>}
+      {hint && <p className="text-sm text-ink-muted">{hint}</p>}
     </div>
   );
 }
@@ -64,7 +64,8 @@ const Problem = ({ children }: { children: ReactNode }) => (
   </p>
 );
 
-const textLink = "underline underline-offset-4 hover:text-fg";
+const textLink = "underline underline-offset-4 hover:text-glow";
+const standaloneLink = `${textLink} inline-flex min-h-11 items-center`;
 
 export function SignInForm({
   passwordSaved = false,
@@ -134,14 +135,14 @@ export function SignInForm({
         <Button type="submit" disabled={pending} className="h-11 w-full text-base">
           {pending ? "Signing in…" : "Sign in"}
         </Button>
-        <div className="flex flex-wrap justify-between gap-x-4 gap-y-2 text-sm text-muted">
-          <span>
+        <div className="flex flex-wrap justify-between gap-x-4 gap-y-2 text-sm text-ink-muted">
+          <span className="flex min-h-11 items-center gap-1">
             New here?{" "}
             <Link href="/join" className={textLink}>
               Join the club
             </Link>
           </span>
-          <Link href="/forgot-password" className={textLink}>
+          <Link href="/forgot-password" className={standaloneLink}>
             Forgot password?
           </Link>
         </div>
@@ -149,12 +150,14 @@ export function SignInForm({
 
       <form
         onSubmit={withLink}
-        className="mt-6 space-y-4 rounded-lg border border-line bg-surface-2 p-4"
+        className="mt-6 space-y-4 border border-rule bg-surface-2 p-4"
         aria-label="Sign in with an emailed link"
       >
         <div>
-          <h2 className="font-display text-lg font-semibold">Prefer not to use a password?</h2>
-          <p className="mt-1 text-sm text-muted">We&rsquo;ll email you a link that signs you in.</p>
+          <h2 className="text-xl font-semibold">Prefer not to use a password?</h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            We&rsquo;ll email you a link that signs you in.
+          </p>
         </div>
         <Field label="Email" name="email" type="email" autoComplete="email" />
         <Button
@@ -175,7 +178,7 @@ export function SignInForm({
               type="button"
               variant="outline"
               disabled={pending}
-              className="h-11"
+
               onClick={() =>
                 startTransition(async () => {
                   await authClient.sendVerificationEmail({
@@ -234,7 +237,7 @@ export function JoinForm() {
     <Card title="Join the club" intro="It's free. Every month you meet a new shark.">
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
-          <Label htmlFor={forId} className="text-sm font-semibold">
+          <Label htmlFor={forId} className="font-mono text-sm tracking-wide uppercase">
             Who is this for?
           </Label>
           <select
@@ -242,13 +245,13 @@ export function JoinForm() {
             name="for"
             value={youngReader ? "young" : "me"}
             onChange={(event) => setYoungReader(event.target.value === "young")}
-            className="h-11 w-full rounded-lg border border-input bg-surface px-3 text-base"
+            className="h-11 w-full border border-edge bg-surface px-3 text-base text-ink"
           >
             <option value="me">Me</option>
             <option value="young">A young reader (a parent or guardian signs up)</option>
           </select>
           {youngReader && (
-            <p className="rounded-lg bg-surface-2 p-3 text-sm" role="note">
+            <p className="bg-surface-2 p-3 text-sm" role="note">
               Sharkly accounts belong to a grown-up. You sign up, and your young reader can enjoy
               the sharks with you. We only ask for your name, email and a password.
             </p>
@@ -267,7 +270,7 @@ export function JoinForm() {
           {pending ? "Joining…" : "Join for free"}
         </Button>
         {error && <Problem>{error}</Problem>}
-        <p className="text-sm text-muted">
+        <p className="text-sm text-ink-muted">
           By joining you agree to the{" "}
           <Link href="/terms" className={textLink}>
             terms
@@ -278,7 +281,7 @@ export function JoinForm() {
           </Link>
           .
         </p>
-        <p className="text-sm text-muted">
+        <p className="flex min-h-11 items-center gap-1 text-sm text-ink-muted">
           Already a member?{" "}
           <Link href="/sign-in" className={textLink}>
             Sign in
@@ -379,7 +382,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
 export function SignOutButton() {
   const { signOut, pending } = useSignOut();
   return (
-    <Button variant="outline" disabled={pending} onClick={signOut} className="h-11">
+    <Button variant="outline" disabled={pending} onClick={signOut}>
       {pending ? "Signing out…" : "Sign out"}
     </Button>
   );

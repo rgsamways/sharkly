@@ -17,19 +17,19 @@ export function SizeBar({ name, lengthCm }: { name: string; lengthCm: number }) 
         <div>
           <div className="mb-1 flex justify-between text-sm">
             <span>You</span>
-            <span className="text-muted">{you}</span>
+            <span className="text-ink-muted">{you}</span>
           </div>
-          <div className="h-2.5 rounded-full bg-surface-3">
-            <div className="h-full rounded-full bg-muted" style={{ width: `${widths.person}%` }} />
+          <div className="h-2.5 bg-rule">
+            <div className="h-full bg-ink-muted" style={{ width: `${widths.person}%` }} />
           </div>
         </div>
         <div>
           <div className="mb-1 flex justify-between text-sm">
             <span>{name}</span>
-            <span className="text-muted">{shark}</span>
+            <span className="text-ink-muted">{shark}</span>
           </div>
-          <div className="h-2.5 rounded-full bg-surface-3">
-            <div className="h-full rounded-full bg-accent" style={{ width: `${widths.shark}%` }} />
+          <div className="h-2.5 bg-rule">
+            <div className="h-full bg-glow" style={{ width: `${widths.shark}%` }} />
           </div>
         </div>
       </div>

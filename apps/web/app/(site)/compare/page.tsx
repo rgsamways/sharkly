@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ConservationLabel } from "@/components/conservation-label";
-import { SharkPicture } from "@/components/shark-picture";
 import { Button } from "@/components/ui/button";
 import { speciesEntries, type SpeciesEntry } from "@/content/species";
-import { speciesImages } from "@/content/species-images";
 import { parseCompare } from "@/lib/compare";
 import { formatLength, habitatLabel, PERSON_CM } from "@/lib/species-rules";
 
@@ -19,16 +17,16 @@ const slugs = speciesEntries.map((s) => s.slug);
 
 export default function ComparePage({ searchParams }: PageProps<"/compare">) {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-display text-4xl font-semibold">Compare two sharks</h1>
-      <p className="mt-2 text-lg text-muted">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="text-title font-semibold">Compare two sharks</h1>
+      <p className="mt-3 max-w-2xl text-ink-muted">
         Pick any two and see how they stack up. Or see{" "}
         <Link href="/sharks/sizes" className="underline underline-offset-4">
           every shark in a size lineup
         </Link>
         .
       </p>
-      <Suspense fallback={<div className="mt-6 h-64 animate-pulse rounded-2xl bg-surface-2" />}>
+      <Suspense fallback={<div className="mt-6 h-64 bg-surface-2" />}>
         <Comparison searchParams={searchParams} />
       </Suspense>
     </main>
@@ -48,18 +46,17 @@ async function Comparison({ searchParams }: Pick<PageProps<"/compare">, "searchP
   );
 }
 
-const select =
-  "mt-1 h-11 w-full rounded-lg border border-input bg-surface px-3 text-base font-normal";
+const select = "mt-1 h-11 w-full border border-edge bg-surface px-3 text-base font-normal text-ink";
 
 function Form({ a, b, note }: { a: string | null; b: string | null; note: string | null }) {
   return (
     <form
       action="/compare"
       method="get"
-      className="mt-6 grid gap-3 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+      className="mt-6 grid gap-3 border border-rule bg-surface p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
     >
       {(["a", "b"] as const).map((name, i) => (
-        <label key={name} className="block text-sm font-semibold">
+        <label key={name} className="block font-mono text-sm tracking-wide uppercase">
           {i === 0 ? "First shark" : "Second shark"}
           <select name={name} defaultValue={(i === 0 ? a : b) ?? ""} className={select} required>
             <option value="" disabled>
@@ -73,11 +70,9 @@ function Form({ a, b, note }: { a: string | null; b: string | null; note: string
           </select>
         </label>
       ))}
-      <Button type="submit" className="h-11 text-base">
-        Compare
-      </Button>
+      <Button type="submit">Compare</Button>
       {note && (
-        <p className="text-sm sm:col-span-3" role="alert">
+        <p className="sm:col-span-3" role="alert">
           {note}
         </p>
       )}
@@ -88,17 +83,17 @@ function Form({ a, b, note }: { a: string | null; b: string | null; note: string
 function Result({ a, b }: { a: SpeciesEntry; b: SpeciesEntry }) {
   const longest = Math.max(a.maxLengthCm, b.maxLengthCm, PERSON_CM);
   const bars = [
-    { label: a.commonName, cm: a.maxLengthCm, color: "bg-accent" },
-    { label: b.commonName, cm: b.maxLengthCm, color: "bg-highlight" },
-    { label: "You (an adult)", cm: PERSON_CM, color: "bg-muted" },
+    { label: a.commonName, cm: a.maxLengthCm, color: "bg-glow" },
+    { label: b.commonName, cm: b.maxLengthCm, color: "bg-warn" },
+    { label: "You (an adult)", cm: PERSON_CM, color: "bg-ink-muted" },
   ];
   const ratio = Math.max(a.maxLengthCm, b.maxLengthCm) / Math.min(a.maxLengthCm, b.maxLengthCm);
   const [bigger, smaller] = a.maxLengthCm >= b.maxLengthCm ? [a, b] : [b, a];
 
   return (
     <section className="mt-8">
-      <div className="rounded-2xl border border-line bg-surface p-5">
-        <h2 className="font-display text-2xl font-semibold">Size</h2>
+      <div className="border-t border-rule pt-5">
+        <h2 className="text-heading font-semibold">Size</h2>
         <p className="mt-1">
           {bigger.maxLengthCm === smaller.maxLengthCm
             ? `Both grow to about ${formatLength(a.maxLengthCm)}.`
@@ -109,11 +104,11 @@ function Result({ a, b }: { a: SpeciesEntry; b: SpeciesEntry }) {
             <div key={bar.label}>
               <div className="mb-1 flex justify-between text-sm">
                 <span>{bar.label}</span>
-                <span className="text-muted">{formatLength(bar.cm)}</span>
+                <span className="font-mono text-ink-muted">{formatLength(bar.cm)}</span>
               </div>
-              <div className="h-2.5 rounded-full bg-surface-3">
+              <div className="h-2 bg-rule">
                 <div
-                  className={`h-full rounded-full ${bar.color}`}
+                  className={`h-full ${bar.color}`}
                   style={{ width: `${Math.max(2, Math.round((bar.cm / longest) * 100))}%` }}
                 />
               </div>
@@ -122,19 +117,12 @@ function Result({ a, b }: { a: SpeciesEntry; b: SpeciesEntry }) {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
         {[a, b].map((shark) => (
-          <article key={shark.slug} className="rounded-2xl border border-line bg-surface p-4">
-            <SharkPicture
-              name={shark.commonName}
-              slug={shark.slug}
-              imageUrl={speciesImages[shark.slug]?.url ?? null}
-              imageCredit={null}
-              width={500}
-            />
-            <h2 className="mt-3 font-display text-2xl font-semibold">{shark.commonName}</h2>
-            <p className="text-sm text-muted italic">{shark.scientificName}</p>
-            <dl className="mt-3 space-y-3 text-sm">
+          <article key={shark.slug} className="border-t border-rule pt-5">
+            <h2 className="text-heading font-semibold">{shark.commonName}</h2>
+            <p className="text-ink-muted italic">{shark.scientificName}</p>
+            <dl className="mt-4 divide-y divide-rule border-y border-rule">
               <Row term="Grows up to">{formatLength(shark.maxLengthCm)}</Row>
               <Row term="Where it lives">{shark.habitats.map(habitatLabel).join(", ")}</Row>
               <Row term="What it eats">{shark.diet}</Row>
@@ -144,7 +132,10 @@ function Result({ a, b }: { a: SpeciesEntry; b: SpeciesEntry }) {
               <Row term="The weird bit">{shark.weirdBit}</Row>
             </dl>
             <p className="mt-4">
-              <Link href={`/sharks/${shark.slug}`} className="underline underline-offset-4">
+              <Link
+                href={`/sharks/${shark.slug}`}
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+              >
                 Full profile and sources
               </Link>
             </p>
@@ -163,9 +154,9 @@ function timesText(ratio: number): string {
 
 function Row({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <div>
-      <dt className="text-muted">{term}</dt>
-      <dd className="mt-0.5 font-semibold">{children}</dd>
+    <div className="py-3">
+      <dt className="font-mono text-sm tracking-wide text-ink-muted uppercase">{term}</dt>
+      <dd className="mt-1">{children}</dd>
     </div>
   );
 }

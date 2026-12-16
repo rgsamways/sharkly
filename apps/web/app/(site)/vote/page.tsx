@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { LinkButton } from "@/components/link-button";
-import { SharkPicture } from "@/components/shark-picture";
 import { Button } from "@/components/ui/button";
 import { speciesEntries } from "@/content/species";
-import { speciesImages } from "@/content/species-images";
 import { getCurrentUser } from "@/lib/session";
 import { monthLabel } from "@/lib/species-rules";
 import { getMyVote, getTally } from "@/lib/votes";
@@ -19,8 +17,8 @@ export const metadata: Metadata = {
 
 export default function VotePage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface-2" />}>
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+      <Suspense fallback={<div className="h-96 bg-surface-2" />}>
         <Round />
       </Suspense>
     </main>
@@ -32,12 +30,12 @@ async function Round() {
   const round = openRound();
   if (!round) {
     return (
-      <div className="mx-auto max-w-xl py-12 text-center">
-        <h1 className="font-display text-4xl font-semibold">Voting is closed for now</h1>
-        <p className="mt-3 text-lg text-muted">
+      <div className="max-w-xl py-12">
+        <h1 className="text-title font-semibold">Voting is closed for now</h1>
+        <p className="mt-3 text-ink-muted">
           We open a new vote every so often. Meanwhile, meet this month&apos;s shark.
         </p>
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6">
           <LinkButton href="/shark-of-the-month">Shark of the Month</LinkButton>
         </div>
       </div>
@@ -52,16 +50,16 @@ async function Round() {
 
   return (
     <>
-      <p className="eyebrow text-sm font-bold tracking-wide text-highlight uppercase">Club vote</p>
-      <h1 className="mt-1 font-display text-4xl font-semibold">
+      <p className="font-mono text-sm tracking-widest text-glow uppercase">Club vote</p>
+      <h1 className="mt-2 text-title font-semibold">
         Help choose {monthLabel(round.month)}&apos;s shark
       </h1>
-      <p className="mt-2 max-w-2xl text-lg text-muted">
+      <p className="mt-3 max-w-2xl text-ink-muted">
         Three sharks, one winner. Members vote for the one they most want to meet.
       </p>
 
       {!user && (
-        <div className="mt-6 rounded-2xl border-l-4 border-highlight bg-surface-2 p-4 sm:p-5">
+        <div className="mt-6 border-l-2 border-glow bg-surface p-4 sm:p-5">
           <p className="font-semibold">Join the club to vote. It&apos;s free.</p>
           <div className="mt-3 flex flex-wrap gap-3">
             <LinkButton href="/join">Join the club</LinkButton>
@@ -72,74 +70,73 @@ async function Round() {
         </div>
       )}
 
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {round.candidates.map((slug) => {
+      <ol className="mt-8 border-t border-rule">
+        {round.candidates.map((slug, i) => {
           const shark = speciesEntries.find((s) => s.slug === slug)!;
-          const photo = speciesImages[slug];
           const chosen = myVote === slug;
           const count = tally?.[slug] ?? 0;
           return (
-            <li
-              key={slug}
-              className={`rounded-2xl border bg-surface p-3 ${chosen ? "border-accent" : "border-line"}`}
-            >
-              <SharkPicture
-                name={shark.commonName}
-                slug={slug}
-                imageUrl={photo?.url ?? null}
-                imageCredit={null}
-                width={500}
-              />
-              <h2 className="mt-3 font-display text-xl font-semibold">{shark.commonName}</h2>
-              <p className="mt-1 text-sm">{round.hooks[slug]}</p>
-              <p className="mt-2 text-sm">
-                <a href={`/sharks/${slug}`} className="underline underline-offset-4">
-                  See the full profile
-                </a>
-              </p>
+            <li key={slug} className="border-b border-rule py-5">
+              <div className="grid grid-cols-[2.5rem_1fr] gap-x-3 sm:grid-cols-[3.5rem_1fr]">
+                <span className="font-mono text-sm text-ink-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h2 className="text-xl font-semibold tracking-tight">{shark.commonName}</h2>
+                  <p className="mt-1 text-ink-muted">{round.hooks[slug]}</p>
+                  <p className="mt-2">
+                    <a
+                      href={`/sharks/${slug}`}
+                      className="inline-flex min-h-11 items-center underline underline-offset-4"
+                    >
+                      See the full profile
+                    </a>
+                  </p>
 
-              {tally && (
-                <div className="mt-3">
-                  <div className="flex justify-between text-sm">
-                    <span>{chosen ? "Your vote" : "Votes"}</span>
-                    <span className="font-semibold">{count}</span>
-                  </div>
-                  <div
-                    className="mt-1 h-2.5 rounded-full bg-surface-3"
-                    role="img"
-                    aria-label={`${count} of ${total} votes`}
-                  >
-                    <div
-                      className="h-full rounded-full bg-accent"
-                      style={{ width: `${total ? Math.round((count / total) * 100) : 0}%` }}
-                    />
-                  </div>
+                  {tally && (
+                    <div className="mt-2 max-w-md">
+                      <div className="flex justify-between font-mono text-sm">
+                        <span>{chosen ? "Your vote" : "Votes"}</span>
+                        <span>{count}</span>
+                      </div>
+                      <div
+                        className="mt-1 h-2 bg-rule"
+                        role="img"
+                        aria-label={`${count} of ${total} votes`}
+                      >
+                        <div
+                          className="h-full bg-glow"
+                          style={{ width: `${total ? Math.round((count / total) * 100) : 0}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {user && (
+                    <form action={castVote} className="mt-4">
+                      <input type="hidden" name="candidate" value={slug} />
+                      <Button
+                        type="submit"
+                        variant={chosen ? "secondary" : "default"}
+                        disabled={chosen}
+                        className="w-full sm:w-auto"
+                      >
+                        {chosen
+                          ? "✓ Your vote"
+                          : myVote
+                            ? "Change my vote to this"
+                            : "Vote for this shark"}
+                      </Button>
+                    </form>
+                  )}
                 </div>
-              )}
-
-              {user && (
-                <form action={castVote} className="mt-3">
-                  <input type="hidden" name="candidate" value={slug} />
-                  <Button
-                    type="submit"
-                    variant={chosen ? "secondary" : "default"}
-                    disabled={chosen}
-                    className="h-11 w-full"
-                  >
-                    {chosen
-                      ? "✓ Your vote"
-                      : myVote
-                        ? "Change my vote to this"
-                        : "Vote for this shark"}
-                  </Button>
-                </form>
-              )}
+              </div>
             </li>
           );
         })}
-      </ul>
+      </ol>
 
-      <p className="mt-6 text-sm text-muted">
+      <p className="mt-6 text-ink-muted">
         {myVote
           ? "Thanks for voting! You can change your vote while the round is open."
           : "The results appear after you vote, so nobody is swayed by the totals."}

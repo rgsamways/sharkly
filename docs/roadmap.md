@@ -36,12 +36,12 @@ Planned in `docs/` the BMAD way (`docs/workflow.md`): `brief.md`, `requirements.
 - [x] Planning documents (pull request #32).
 - [x] Archive `shark-journeys` (pull request #33).
 - [x] Next.js security upgrade (`next-security-upgrade`, pull request #34): 16.4.3 to 16.5.2, fixing the eight advisories published 2026-12-15; audit 22 findings down to 3 moderate.
-- [ ] Staging set up (`staging-setup`): Vercel settings and a staging database or content-only staging (decision 0002). Needs Robin's go-ahead. Staging is never indexed (R-11).
+- [ ] Staging set up (`staging-setup`): **in progress.** Free route (second database and login in the existing Railway Postgres, branch-scoped Vercel preview variables). Change and docs written on the local `staging-setup` branch (tasks 2.1 to 2.3 done, not pushed); the Vercel, database and checks steps are not done and need Robin signed in to the personal Vercel account. Staging is never indexed (R-11). Must be finished before the first change that touches the database (decision 0005).
 - [ ] `readme-and-dns-notes`: commit or delete `docs/sharkly.ca.zone`.
 
-### Phase 1: Deep foundation (Robin wants the new look live first; tested on staging)
+### Phase 1: Deep foundation (Robin wants the new look live first; built on a branch and merged to main, no staging for this one: decision 0005)
 
-- [ ] Deep theme (`deep-theme`, R-13 to R-16, R-06, R-07): tokens in `@theme`, fonts, header, footer, sunlight glow, progress line, applied to every existing page (R-25 to R-36). **The glow's rays are soft, not sharply defined, like light in real water (Robin, 2026-12-15).** Includes the contrast and 360px checks. [decision: Robin] light "Shallows" variant or dark only (recommended: dark only).
+- [ ] Deep theme (**proposed 2026-12-15, awaiting Robin's approval; 0 of 28 tasks;** `deep-theme`, R-13 to R-16, R-06, R-07): tokens in `@theme`, fonts, header, footer, sunlight glow, progress line, applied to every existing page (R-25 to R-36). **The glow's rays are soft, not sharply defined, like light in real water (Robin, 2026-12-15).** Includes the contrast and 360px checks. [decision: Robin] light "Shallows" variant or dark only (recommended: dark only).
 - [ ] Depth strip (`depth-strip`, R-17, R-18): the component on profiles, all the sharks, vote and compare; add zone-name sources.
 - [ ] Three-way compare (`compare-three`, R-33). Small.
 

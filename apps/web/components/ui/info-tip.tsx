@@ -36,7 +36,7 @@ export function InfoTip({ children }: { children: ReactNode }) {
         onKeyDown={(event) => {
           if (event.key === "Escape") close();
         }}
-        className="inline-grid size-4 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:text-fg"
+        className="inline-grid size-4 place-items-center rounded-full text-ink-muted transition-colors hover:text-ink focus-visible:text-ink"
       >
         <Info className="size-3.5" aria-hidden />
       </button>
@@ -44,7 +44,7 @@ export function InfoTip({ children }: { children: ReactNode }) {
         <span
           id={id}
           role="note"
-          className="absolute top-full left-0 z-20 mt-1 w-56 rounded-md border border-line bg-surface p-2.5 text-xs leading-snug font-normal tracking-normal text-fg normal-case shadow-lg"
+          className="absolute top-full left-0 z-20 mt-1 w-56 rounded-md border border-rule bg-surface p-2.5 text-xs leading-snug font-normal tracking-normal text-ink normal-case shadow-lg"
         >
           {children}
         </span>

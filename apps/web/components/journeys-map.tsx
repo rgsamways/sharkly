@@ -33,11 +33,11 @@ export function JourneysMap({
 
   // Everything below is built from indexes and the checked slug, never from visitor input.
   const css = [
-    `.${scope} .jp{stroke:var(--muted);stroke-width:2.4;opacity:.6}`,
+    `.${scope} .jp{stroke:var(--color-ink-muted);stroke-width:2.4;opacity:.6}`,
     `.${scope}:has(.jr-one:checked) .jp{opacity:.14}`,
     `.${scope} .jmk{display:none}`,
     ...map.tracks.flatMap((_, i) => [
-      `.${scope}:has(#${idFor(i)}:checked) .jp-${i}{stroke:var(--highlight);stroke-width:7;opacity:1}`,
+      `.${scope}:has(#${idFor(i)}:checked) .jp-${i}{stroke:var(--color-glow);stroke-width:7;opacity:1}`,
       `.${scope}:has(#${idFor(i)}:checked) .jmk-${i}{display:inline}`,
     ]),
   ].join("");
@@ -45,10 +45,10 @@ export function JourneysMap({
   return (
     <section className={`${scope} mt-8`} aria-labelledby={`${scope}-h`}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <h2 id={`${scope}-h`} className="font-display text-2xl font-semibold">
+      <h2 id={`${scope}-h`} className="text-heading font-semibold">
         Where they have travelled
       </h2>
-      <p className="mt-1 max-w-2xl text-muted">
+      <p className="mt-2 max-w-2xl text-ink-muted">
         These are past journeys worked out from tags. They are not where the sharks are now.
       </p>
 
@@ -57,12 +57,17 @@ export function JourneysMap({
           viewBox={`0 0 ${map.width} ${map.height}`}
           role="img"
           aria-labelledby={`${scope}-t ${scope}-d`}
-          className="block h-auto w-full rounded-xl border border-line"
-          style={{ background: "color-mix(in srgb, var(--accent) 22%, var(--bg))" }}
+          className="block h-auto w-full border border-rule"
+          style={{ background: "var(--color-bg-deep)" }}
         >
           <title id={`${scope}-t`}>{`Journeys of tagged ${speciesName.toLowerCase()}s`}</title>
           <desc id={`${scope}-d`}>{description}</desc>
-          <path d={map.land} fill="var(--bg)" stroke="var(--line-strong)" strokeWidth="1.5" />
+          <path
+            d={map.land}
+            fill="var(--color-surface)"
+            stroke="var(--color-edge)"
+            strokeWidth="1.5"
+          />
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
             {map.tracks.map((t, i) => (
               <path key={t.label} d={t.d} className={`jp jp-${i}`} />
@@ -74,16 +79,16 @@ export function JourneysMap({
                 cx={t.start[0]}
                 cy={t.start[1]}
                 r="15"
-                fill="var(--bg)"
-                stroke="var(--highlight)"
+                fill="var(--color-bg)"
+                stroke="var(--color-glow)"
                 strokeWidth="7"
               />
               <circle
                 cx={t.end[0]}
                 cy={t.end[1]}
                 r="15"
-                fill="var(--highlight)"
-                stroke="var(--bg)"
+                fill="var(--color-glow)"
+                stroke="var(--color-bg)"
                 strokeWidth="5"
               />
             </g>
@@ -92,7 +97,7 @@ export function JourneysMap({
 
         <figcaption className="mt-3 text-sm">
           <p className="font-semibold">{caption}</p>
-          <p className="mt-1 text-muted">
+          <p className="mt-1 text-ink-muted">
             Positions are estimates and can be well off the real path. Picking a shark marks where
             its route starts (open circle) and where it ends (solid dot).
           </p>
@@ -100,7 +105,9 @@ export function JourneysMap({
       </figure>
 
       <fieldset className="mt-3">
-        <legend className="text-sm font-semibold">Pick a shark to follow</legend>
+        <legend className="font-mono text-xs tracking-widest text-ink-muted uppercase">
+          Pick a shark to follow
+        </legend>
         <div className="mt-2 flex flex-wrap gap-2">
           <Choice id={idFor("all")} name={`${scope}-pick`} label="Show all" checked all />
           {map.tracks.map((t, i) => (
@@ -109,12 +116,12 @@ export function JourneysMap({
         </div>
       </fieldset>
 
-      <p className="mt-3 text-xs text-muted">
+      <p className="mt-3 text-xs text-ink-muted">
         {dataset.attribution}{" "}
         <a
           href={dataset.recordUrl}
           rel="noopener noreferrer"
-          className="underline underline-offset-4"
+          className="text-glow underline underline-offset-4"
         >
           Dataset record
         </a>
@@ -122,7 +129,7 @@ export function JourneysMap({
         <a
           href={dataset.licenceUrl}
           rel="noopener noreferrer"
-          className="underline underline-offset-4"
+          className="text-glow underline underline-offset-4"
         >
           Licence
         </a>
@@ -153,7 +160,7 @@ function Choice({
         defaultChecked={checked}
         className={`peer sr-only ${all ? "jr-all" : "jr-one"}`}
       />
-      <span className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium peer-checked:border-highlight peer-checked:bg-highlight peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-highlight">
+      <span className="inline-flex min-h-11 min-w-11 items-center justify-center border border-edge bg-transparent px-4 font-mono text-sm tracking-wider uppercase peer-checked:border-glow peer-checked:bg-glow peer-checked:text-on-glow peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-glow">
         {label}
       </span>
     </label>

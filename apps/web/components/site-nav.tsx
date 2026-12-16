@@ -11,20 +11,21 @@ export interface NavItem {
   href: string;
 }
 
+// The current page is marked with a "> " in front and the glow colour (never colour alone).
 const linkState =
-  "text-muted hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-surface-2 aria-[current=page]:font-semibold aria-[current=page]:text-fg";
+  "text-ink no-underline hover:text-glow aria-[current=page]:text-glow aria-[current=page]:before:whitespace-pre aria-[current=page]:before:font-mono aria-[current=page]:before:content-['>_']";
 
-/** The main pages as links in the header, from the medium screen size up. */
+/** The main pages as links in the header, from the large screen size up. */
 export function DesktopNav({ items }: { items: readonly NavItem[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="hidden items-center gap-1 md:flex md:flex-1">
+    <nav aria-label="Main" className="hidden items-center gap-x-5 lg:flex lg:flex-1">
       {items.map((item) => (
         <Link
           key={item.href}
           href={item.href}
           aria-current={isCurrentPath(item.href, pathname) ? "page" : undefined}
-          className={`inline-flex min-h-10 items-center rounded-full px-3 text-sm whitespace-nowrap ${linkState}`}
+          className={`inline-flex min-h-11 items-center font-mono text-sm tracking-wider whitespace-nowrap uppercase ${linkState}`}
         >
           {item.label}
         </Link>
@@ -68,35 +69,35 @@ export function MobileMenu({ items }: { items: readonly NavItem[] }) {
   }, []);
 
   return (
-    <details ref={ref} className="group relative md:hidden">
+    <details ref={ref} className="group relative lg:hidden">
       <summary
         aria-label="Menu"
-        className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line-strong bg-surface text-fg transition-colors hover:border-accent [&::-webkit-details-marker]:hidden"
+        className="grid size-11 cursor-pointer list-none place-items-center border border-edge bg-transparent text-ink transition-colors hover:border-glow [&::-webkit-details-marker]:hidden"
       >
         <Menu className="size-5 group-open:hidden" aria-hidden />
         <X className="hidden size-5 group-open:block" aria-hidden />
       </summary>
       <nav
         aria-label="Main"
-        className="menu-panel absolute top-full left-0 z-50 mt-2 w-[min(19rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-2 shadow-xl"
+        className="menu-panel absolute top-full left-0 z-50 mt-2 w-[min(19rem,calc(100vw-2rem))] border border-rule bg-bg-deep p-2"
       >
-        <ul className="grid gap-1">
+        <ul>
           {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={isCurrentPath(item.href, pathname) ? "page" : undefined}
-                className={`flex min-h-12 items-center rounded-xl px-4 text-base ${linkState}`}
+                className={`flex min-h-12 items-center border-b border-rule px-3 text-lg tracking-tight ${linkState}`}
               >
                 {item.label}
               </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-2 border-t border-line pt-2">
+        <div className="mt-2">
           <Link
             href="/account"
-            className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-base ${linkState}`}
+            className={`flex min-h-12 items-center gap-3 px-3 font-mono text-sm tracking-wider uppercase ${linkState}`}
           >
             <UserRound className="size-5" aria-hidden />
             Account and sign in

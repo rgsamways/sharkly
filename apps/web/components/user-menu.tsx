@@ -22,7 +22,7 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Your account"
-        className="grid size-11 place-items-center rounded-full border border-line-strong bg-surface text-fg transition-colors hover:border-highlight"
+        className="grid size-11 place-items-center border border-edge bg-transparent text-ink transition-colors hover:border-glow"
       >
         <UserRound className="size-5" aria-hidden />
       </DropdownMenuTrigger>
@@ -33,8 +33,8 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
         className="w-64 max-w-[calc(100vw-1.5rem)] p-1.5"
       >
         <DropdownMenuLabel className="px-2 py-2">
-          <span className="block truncate text-sm font-semibold text-fg">{name}</span>
-          <span className="block truncate text-xs font-normal text-muted">{email}</span>
+          <span className="block truncate text-sm font-semibold text-ink">{name}</span>
+          <span className="block truncate text-xs font-normal text-ink-muted">{email}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild className="min-h-11 px-2 py-2">

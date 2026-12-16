@@ -20,7 +20,7 @@ export function RequestDeleteButton() {
 
   if (state === "sent") {
     return (
-      <p className="rounded-xl bg-surface-2 p-4" role="status">
+      <p className="bg-surface-2 p-4" role="status">
         We&rsquo;ve emailed you a link. Open it to review and confirm. Nothing has been deleted yet,
         and the link works once for an hour. Can&rsquo;t see it? Check your junk folder.
       </p>
@@ -33,7 +33,7 @@ export function RequestDeleteButton() {
         variant="outline"
         disabled={pending}
         onClick={request}
-        className="h-11 border-bad text-bad hover:bg-bad/10"
+        className="h-auto min-h-11 w-full py-2 text-center leading-snug whitespace-normal border-bad text-bad hover:bg-bad/10 sm:w-auto"
       >
         {pending ? "Sending…" : "Email me a link to delete my account"}
       </Button>
@@ -72,13 +72,13 @@ export function ConfirmDelete({ token }: { token: string }) {
           type="button"
           disabled={pending}
           onClick={confirm}
-          className="h-12 bg-bad text-base text-white hover:bg-bad/90"
+          className="h-auto min-h-12 py-2 leading-snug whitespace-normal bg-bad text-on-glow hover:bg-bad/90"
         >
           {pending ? "Deleting…" : "Yes, delete my account"}
         </Button>
         <Link
           href="/account"
-          className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-base font-bold hover:border-fg"
+          className="inline-flex h-12 items-center justify-center border border-edge px-6 font-mono text-sm tracking-wide uppercase hover:border-glow"
         >
           No, keep my account
         </Link>

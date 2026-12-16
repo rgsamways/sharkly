@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Forgot password", robots: { index: f
 
 export default function ForgotPasswordPage() {
   return (
-    <main className="px-4 py-8 sm:px-6 sm:py-12">
+    <main id="main" tabIndex={-1} className="px-4 py-8 sm:px-6 sm:py-12">
       <ForgotPasswordForm />
     </main>
   );

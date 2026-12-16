@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
-import { Fredoka, Inter } from "next/font/google";
+import localFont from "next/font/local";
+import { ReadingGauge } from "@/components/reading-gauge";
 import { site } from "@/content/site";
 import { indexingAllowed } from "@/lib/indexing";
-import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// Both fonts are served from the site itself (public/fonts, SIL Open Font License), so no page
+// asks another website for a font. "swap" shows the text in a system font until they arrive.
+const spaceGrotesk = localFont({
+  src: "../public/fonts/space-grotesk.woff2",
+  variable: "--font-space-grotesk",
+  weight: "300 700",
+  display: "swap",
+});
+const geistMono = localFont({
+  src: "../public/fonts/geist-mono.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+});
 
 // The site's public address, so share-image paths become full web addresses. It is already set
 // everywhere the site runs (it is also what sign-in uses).
@@ -27,13 +39,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
-      className={`${fredoka.variable} ${inter.variable}`}
+      data-theme="dark"
+      className={`${spaceGrotesk.variable} ${geistMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="flex min-h-screen flex-col">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-glow focus:px-4 focus:py-3 focus:font-semibold focus:text-on-glow"
+        >
+          Skip to content
+        </a>
+        <ReadingGauge />
+        {children}
+      </body>
     </html>
   );
 }

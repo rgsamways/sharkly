@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { SharkCard } from "@/components/shark-card";
+import { SharkRow } from "@/components/shark-card";
 import { Button } from "@/components/ui/button";
 import { countSpecies, listSpecies } from "@/lib/species";
 import {
@@ -18,31 +18,33 @@ export const metadata: Metadata = {
   description: "Browse sharks by where they live, how big they are, and how worried we are.",
 };
 
-const field = "h-11 w-full rounded-lg border border-input bg-surface px-3 text-base";
+const labelText = "block font-mono text-xs tracking-widest text-ink-muted uppercase";
+const field =
+  "h-11 w-full border border-edge bg-surface px-3 font-sans text-base tracking-normal text-ink normal-case";
 
 export default function SharksPage({ searchParams }: PageProps<"/sharks">) {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-display text-4xl font-semibold">All the sharks</h1>
-      <p className="mt-2 max-w-2xl text-lg text-muted">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="text-title leading-none font-semibold tracking-[-0.04em]">All the sharks</h1>
+      <p className="mt-4 max-w-2xl text-lg text-ink-muted">
         Search by name, or narrow the list by where a shark lives, how big it gets, and how worried
         we are about it.
       </p>
       <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <Link
           href="/sharks/sizes"
-          className="inline-flex min-h-11 items-center underline underline-offset-4"
+          className="inline-flex min-h-11 items-center text-glow underline underline-offset-4"
         >
           Size lineup: every shark next to you
         </Link>
         <Link
           href="/compare"
-          className="inline-flex min-h-11 items-center underline underline-offset-4"
+          className="inline-flex min-h-11 items-center text-glow underline underline-offset-4"
         >
           Compare two sharks
         </Link>
       </p>
-      <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-surface-2" />}>
+      <Suspense fallback={<div className="mt-8 h-64 bg-surface" />}>
         <Browser searchParams={searchParams} />
       </Suspense>
     </main>
@@ -58,23 +60,26 @@ async function Browser({ searchParams }: Pick<PageProps<"/sharks">, "searchParam
   return (
     <>
       <FilterForm filters={filters} filtered={filtered} />
-      <p className="mt-6 text-sm text-muted" role="status">
+      <p className="mt-6 font-mono text-sm text-ink-muted" role="status">
         {filtered ? `${sharks.length} of ${total} sharks` : `${total} sharks`}
       </p>
       {sharks.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-line bg-surface p-6">
+        <div className="mt-4 border-y border-rule py-8">
           <p className="font-semibold">No sharks matched.</p>
-          <p className="mt-1 text-muted">Try fewer filters, or a different spelling.</p>
-          <Link href="/sharks" className="mt-3 inline-block underline underline-offset-4">
+          <p className="mt-1 text-ink-muted">Try fewer filters, or a different spelling.</p>
+          <Link
+            href="/sharks"
+            className="mt-3 inline-flex min-h-11 items-center text-glow underline underline-offset-4"
+          >
             Clear the filters
           </Link>
         </div>
       ) : (
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {sharks.map((shark) => (
-            <SharkCard key={shark.id} shark={shark} />
+        <ol className="mt-4 border-t border-rule">
+          {sharks.map((shark, i) => (
+            <SharkRow key={shark.id} shark={shark} index={i} />
           ))}
-        </ul>
+        </ol>
       )}
     </>
   );
@@ -85,9 +90,9 @@ function FilterForm({ filters, filtered }: { filters: SpeciesFilters; filtered: 
     <form
       action="/sharks"
       method="get"
-      className="mt-6 grid gap-3 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="mt-6 grid gap-4 border-y border-rule py-6 sm:grid-cols-2 lg:grid-cols-4"
     >
-      <label className="block text-sm font-semibold sm:col-span-2 lg:col-span-4">
+      <label className={`${labelText} sm:col-span-2 lg:col-span-4`}>
         Search by name
         <input
           type="search"
@@ -98,7 +103,7 @@ function FilterForm({ filters, filtered }: { filters: SpeciesFilters; filtered: 
           className={`${field} mt-1 font-normal`}
         />
       </label>
-      <label className="block text-sm font-semibold">
+      <label className={labelText}>
         Where it lives
         <select
           name="habitat"
@@ -113,7 +118,7 @@ function FilterForm({ filters, filtered }: { filters: SpeciesFilters; filtered: 
           ))}
         </select>
       </label>
-      <label className="block text-sm font-semibold">
+      <label className={labelText}>
         How big
         <select
           name="size"
@@ -128,7 +133,7 @@ function FilterForm({ filters, filtered }: { filters: SpeciesFilters; filtered: 
           ))}
         </select>
       </label>
-      <label className="block text-sm font-semibold">
+      <label className={labelText}>
         How worried are we?
         <select
           name="status"
@@ -150,7 +155,7 @@ function FilterForm({ filters, filtered }: { filters: SpeciesFilters; filtered: 
         {filtered && (
           <Link
             href="/sharks"
-            className="inline-flex h-11 items-center text-sm underline underline-offset-4"
+            className="inline-flex min-h-11 items-center px-2 text-glow underline underline-offset-4"
           >
             Clear
           </Link>

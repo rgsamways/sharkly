@@ -4,47 +4,54 @@ import { formatLength, monthLabel, sizeBand, sizeBandLabel } from "@/lib/species
 import { ConservationLabel } from "./conservation-label";
 import { LinkButton } from "./link-button";
 import { SharkPicture } from "./shark-picture";
-import { Sparkle } from "./sparkle";
 import { SizeBar } from "./size-bar";
 
-/** The big "this month's shark" block, used on the home page and the monthly page. */
+/**
+ * The big "this month's shark" block, used on the home page (no photo) and on the monthly page
+ * (with the photo and its credit). The shark's name is the page's one heading.
+ */
 export function FeaturedSharkHero({
   feature,
   isCurrent,
-  heading = "h2",
+  heading = "h1",
+  showPhoto = false,
 }: {
   feature: FeaturedShark;
   isCurrent: boolean;
   heading?: "h1" | "h2";
+  showPhoto?: boolean;
 }) {
   const { species: shark, month, teaser } = feature;
   const Heading = heading;
   return (
-    <section className="relative isolate grid items-center gap-6 md:grid-cols-2 md:gap-10">
-      <div aria-hidden className="glitter absolute -inset-4 -z-10" />
+    <section
+      className={`border-b border-rule pt-6 pb-12 ${showPhoto ? "grid items-start gap-8 md:grid-cols-[1.2fr_1fr] md:gap-10" : ""}`}
+    >
       <div>
-        <p className="eyebrow text-sm font-bold tracking-wide text-highlight uppercase">
+        <p className="font-mono text-xs tracking-widest text-ink-muted uppercase">
           {isCurrent ? "Shark of the Month" : "Our latest Shark of the Month"} · {monthLabel(month)}
         </p>
-        <Heading className="mt-1 font-display text-4xl font-semibold sm:text-5xl">
+        <Heading
+          className={`mt-3 leading-none font-semibold tracking-[-0.045em] [overflow-wrap:anywhere] ${showPhoto ? "text-title" : "text-display"}`}
+        >
           {shark.commonName}
         </Heading>
-        <p className="italic text-muted">{shark.scientificName}</p>
-        <p className="mt-3 text-lg">{teaser}</p>
-        <p className="mt-3 text-sm text-muted">
-          {sizeBandLabel(sizeBand(shark.maxLengthCm))} · up to {formatLength(shark.maxLengthCm)}
+        <p className="mt-4 text-lg text-ink-muted italic">{shark.scientificName}</p>
+        <p className="mt-4 max-w-xl text-lg">{teaser}</p>
+        <p className="mt-4 font-mono text-sm">
+          {sizeBandLabel(sizeBand(shark.maxLengthCm))}, up to {formatLength(shark.maxLengthCm)}.
         </p>
         <div className="mt-2">
           <ConservationLabel code={shark.iucnStatus} />
         </div>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <LinkButton href={`/sharks/${shark.slug}`}>Meet the {shark.commonName}</LinkButton>
           <LinkButton href="/shark-of-the-month/archive" variant="ghost">
             Past sharks
           </LinkButton>
         </div>
       </div>
-      <div className="relative">
+      {showPhoto && (
         <SharkPicture
           name={shark.commonName}
           slug={shark.slug}
@@ -53,51 +60,38 @@ export function FeaturedSharkHero({
           imageCreditUrl={shark.imageCreditUrl}
           priority
         />
-        <Sparkle size={22} className="-top-2.5 -right-1.5" delay={0.2} />
-        <Sparkle
-          size={12}
-          tone="accent"
-          className="top-1/3 -left-2 hidden sm:block"
-          delay={1.1}
-          duration={5}
-        />
-        <Sparkle size={16} className="-bottom-3 left-1/4" delay={2.1} duration={4.5} />
-        <Sparkle
-          size={9}
-          tone="accent"
-          className="-bottom-1 -right-2 hidden sm:block"
-          delay={0.8}
-          duration={3}
-        />
-      </div>
+      )}
     </section>
   );
 }
 
-/** The month's page body: a quick-facts panel under the hero. */
+/** The month's page body: quick facts in ruled rows under the hero. */
 export function FeaturedExtras({ feature }: { feature: FeaturedShark }) {
   const { species: shark } = feature;
   return (
-    <div className="mt-10 grid gap-6 md:grid-cols-2">
-      <div className="rounded-2xl border border-line bg-surface p-5">
-        <h2 className="font-display text-xl font-semibold">The weird bit</h2>
-        <p className="mt-2">{shark.weirdBit}</p>
-      </div>
-      <div className="rounded-2xl border border-line bg-surface p-5">
-        <h2 className="font-display text-xl font-semibold">Size, compared with you</h2>
-        <div className="mt-3">
+    <div className="border-b border-rule">
+      <section className="border-b border-rule py-8">
+        <h2 className="text-xl font-semibold">The weird bit</h2>
+        <p className="mt-2 max-w-2xl">{shark.weirdBit}</p>
+      </section>
+      <section className="border-b border-rule py-8">
+        <h2 className="text-xl font-semibold">Size, compared with you</h2>
+        <div className="mt-3 max-w-2xl">
           <SizeBar name={shark.commonName} lengthCm={shark.maxLengthCm} />
         </div>
-      </div>
-      <div className="rounded-2xl border border-line bg-surface p-5 md:col-span-2">
-        <h2 className="font-display text-xl font-semibold">What it eats</h2>
-        <p className="mt-2">{shark.diet}</p>
-        <p className="mt-3 text-sm">
-          <Link href={`/sharks/${shark.slug}`} className="underline underline-offset-4">
+      </section>
+      <section className="py-8">
+        <h2 className="text-xl font-semibold">What it eats</h2>
+        <p className="mt-2 max-w-2xl">{shark.diet}</p>
+        <p className="mt-3">
+          <Link
+            href={`/sharks/${shark.slug}`}
+            className="inline-flex min-h-11 items-center text-glow underline underline-offset-4"
+          >
             See the full profile and sources
           </Link>
         </p>
-      </div>
+      </section>
     </div>
   );
 }
