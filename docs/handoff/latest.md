@@ -21,7 +21,7 @@
 
 1. Commit `bmad-workflow` and open a small pull request (with Robin's go-ahead to push).
 2. Archive `shark-journeys` in its own small pull request, after confirming the live map works.
-3. Write the planning documents from the design folder: `docs/brief.md`, `requirements.md`, `architecture.md`, `ux-patterns.md`, then rebuild the roadmap from them. Robin reviews.
+3. Review the planning documents (written 2026-12-15 on branch `deep-plan`, not committed): `docs/brief.md`, `requirements.md`, `architecture.md`, `ux-patterns.md`, `docs/content-notes/`, decisions 0003 and 0004, and the rebuilt roadmap. Approve or change the order.
 4. Set up staging (Vercel settings and a staging database: decision needed).
 5. First changes through the loop: `journeys-guide` (once approved), the Next.js security upgrade, then `deep-foundation`.
 
