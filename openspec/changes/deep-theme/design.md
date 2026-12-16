@@ -56,5 +56,13 @@ The mockup (`c:\dev\sharkly-design\deep\style.css`, outside git) names its token
 
 ## Open Questions
 
-- Whether the Shark of the Month feature page keeps its photo (assumed yes). Robin confirms; either answer is a small edit.
-- Exact glow strength and ray softness: tuned during the build and confirmed by Robin on screen.
+- Resolved 2026-12-15: the Shark of the Month feature page keeps its photo (Robin).
+- Exact glow strength and ray softness: built soft and feathered; Robin confirms on screen (task 5.5).
+- The quiz stays one page of six questions (it works without JavaScript). The mockup's one-question-at-a-time stepper is not built; Robin to say if he wants it as its own change.
+
+## Build notes
+
+- **Next.js docs (task 1.1):** the bundled docs say a local font is loaded with `next/font/local`, its `src` is resolved relative to the file that calls it, and a CSS variable can be set with the `variable` option. No difference from the plan.
+- **Font licences (task 1.2):** the design folder has no licence file next to the fonts, only a line in the mockup's credits page. The official licence texts were fetched from each font's public repository (Space Grotesk, Geist) and both are SIL Open Font License 1.1. They are stored with the fonts in `apps/web/public/fonts/`.
+- **Contrast with the mockup palette (task 1.3):** every pair passes, so the mockup's colours are kept. Ratios: ink on page 15.7, ink on raised surface 13.3, muted text on page 9.1, muted on raised surface 7.7, glow on page 12.4, text on a glow button 12.0. The mockup's rule colour (`#25384a`) is only 1.6 to 1 against the page, which is fine for thin separators but too faint for the edge of a form control, so a separate `--color-edge` (`#5b7184`, 3.9 to 1 on the page, 3.5 on a surface) is added for control edges. `lib/contrast.test.ts` reads the tokens from `globals.css` and fails if any pair drops below AA.
+- **Progress line width (task 2.3):** the line and its "reading N%" label appear from 86rem (1376px) wide, not 75rem. At 75rem the label would sit on top of the page text because the page is a centred 64rem column. Tailwind's own text sizes keep their usual values; the big heading sizes are new names (`text-heading`, `text-title`, `text-display`) so existing pages do not suddenly get huge type. Rays: three overlapping sets of soft bell-shaped bands (9, 13 and 22 degrees wide, at 17, 29 and 47 degree spacing, 4.5 to 7.5 per cent strength), compared against the mockup's 1 to 3 degree bands.
