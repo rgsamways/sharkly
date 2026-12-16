@@ -1,11 +1,4 @@
-/** Shown while a page's live part loads: no box, just a quiet line, and it holds the height so nothing jumps. */
+/** Held in place while a page's live part loads: draws nothing, but keeps the height so the footer does not jump. */
 export function PageLoading({ className = "" }: { className?: string }) {
-  return (
-    <p
-      role="status"
-      className={`min-h-64 pt-6 font-mono text-sm tracking-widest text-ink-muted uppercase ${className}`.trim()}
-    >
-      Loading…
-    </p>
-  );
+  return <div aria-hidden className={`min-h-96 ${className}`.trim()} />;
 }
