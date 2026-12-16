@@ -1,8 +1,9 @@
 ## Why
 
-Sharkly runs Next.js 16.4.3. On 2026-12-15 Next.js published security advisories on GitHub (four rated high, three medium), all fixed in **16.5.2**, the current stable release and the same major version. `pnpm audit` today reports 22 findings (1 critical, 2 high, 18 moderate, 1 low), of which 7 are in Next.js itself (all moderate); the audit database had not yet picked up the advisories published today when this was written. The GitHub advisories include:
+Sharkly runs Next.js 16.4.3. On 2026-12-15 Next.js published security advisories on GitHub (five rated high, three moderate in the 16.5.2 release), all fixed in **16.5.2**, the current stable release and the same major version. `pnpm audit` today reports 22 findings (1 critical, 2 high, 18 moderate, 1 low), of which 7 are in Next.js itself (all moderate); the audit database had not yet picked up the advisories published today when this was written. The GitHub advisories include:
 
 - denial of service in image optimization (two advisories) and in HEAD handling of streaming route handlers;
+- platform credential disclosure through Server Action redirect chains (Sharkly uses Server Actions for voting and sign-in);
 - build artifacts and Server Action encryption keys exposed by an unsafe `distDir`;
 - an authorization bypass in middleware (proxy) through duplicate query parameters;
 - cross-site scripting through cross-origin link prefetch;
