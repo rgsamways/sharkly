@@ -13,6 +13,7 @@ import { getJourneysForSpecies } from "@/lib/journeys-read";
 import { sharkPreview } from "@/lib/previews";
 import { getSpeciesBySlug } from "@/lib/species";
 import { formatLength, habitatLabel, sizeBand, sizeBandLabel } from "@/lib/species-rules";
+import { PageLoading } from "@/components/page-loading";
 
 export async function generateMetadata({ params }: PageProps<"/sharks/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -45,9 +46,7 @@ export default async function SharkProfilePage({ params }: PageProps<"/sharks/[s
           Compare with another shark
         </Link>
       </p>
-      <Suspense fallback={<div className="mt-6 h-96 bg-surface" />}>
-        <Profile slug={slug} />
-      </Suspense>
+      <Profile slug={slug} />
     </main>
   );
 }
@@ -55,7 +54,6 @@ export default async function SharkProfilePage({ params }: PageProps<"/sharks/[s
 const textLink = "inline-flex min-h-11 items-center text-glow underline underline-offset-4";
 
 async function Profile({ slug }: { slug: string }) {
-  await connection();
   const shark = await getSpeciesBySlug(slug);
   if (!shark) notFound();
 
@@ -68,7 +66,6 @@ async function Profile({ slug }: { slug: string }) {
 
   // The journeys map shows only for species that have a data set and stored journeys.
   const journeyDataset = journeyDatasets.find((d) => d.speciesSlug === shark.slug);
-  const journeys = journeyDataset ? await getJourneysForSpecies(shark.id) : [];
 
   return (
     <article className="mt-4">
@@ -133,13 +130,10 @@ async function Profile({ slug }: { slug: string }) {
         </dl>
       </section>
 
-      {journeyDataset && journeys.length > 0 && (
-        <JourneysMap
-          slug={shark.slug}
-          speciesName={shark.commonName}
-          journeys={journeys}
-          dataset={journeyDataset}
-        />
+      {journeyDataset && (
+        <Suspense fallback={<PageLoading className="mt-8" />}>
+          <Journeys slug={shark.slug} speciesName={shark.commonName} dataset={journeyDataset} />
+        </Suspense>
       )}
 
       <section className="mt-8">
@@ -168,5 +162,31 @@ function Fact({ term, children }: { term: string; children: React.ReactNode }) {
       <dt className="font-mono text-xs tracking-widest text-ink-muted uppercase">{term}</dt>
       <dd className="max-w-2xl font-semibold">{children}</dd>
     </div>
+  );
+}
+
+/**
+ * The journeys map is the one part of a profile that needs the database, so it loads on its own,
+ * below the rest. If the database is slow or down, the profile still shows without the map.
+ */
+async function Journeys({
+  slug,
+  speciesName,
+  dataset,
+}: {
+  slug: string;
+  speciesName: string;
+  dataset: (typeof journeyDatasets)[number];
+}) {
+  await connection();
+  let journeys: Awaited<ReturnType<typeof getJourneysForSpecies>> = [];
+  try {
+    journeys = await getJourneysForSpecies(slug);
+  } catch {
+    return null;
+  }
+  if (journeys.length === 0) return null;
+  return (
+    <JourneysMap slug={slug} speciesName={speciesName} journeys={journeys} dataset={dataset} />
   );
 }

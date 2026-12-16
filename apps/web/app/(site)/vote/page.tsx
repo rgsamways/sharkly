@@ -9,6 +9,7 @@ import { monthLabel } from "@/lib/species-rules";
 import { getMyVote, getTally } from "@/lib/votes";
 import { openRound } from "@/lib/voting";
 import { castVote } from "./actions";
+import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "Vote for the next shark",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 export default function VotePage() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-96 bg-surface-2" />}>
+      <Suspense fallback={<PageLoading />}>
         <Round />
       </Suspense>
     </main>

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
-import { Suspense } from "react";
 import { LinkButton } from "@/components/link-button";
 import { listArchive } from "@/lib/species";
 import { monthLabel } from "@/lib/species-rules";
@@ -18,15 +16,12 @@ export default function ArchivePage() {
         Past sharks of the month
       </h1>
       <p className="mt-4 text-lg text-ink-muted">Every shark we have featured, newest first.</p>
-      <Suspense fallback={<div className="mt-8 h-64 bg-surface" />}>
-        <Entries />
-      </Suspense>
+      <Entries />
     </main>
   );
 }
 
 async function Entries() {
-  await connection();
   const entries = await listArchive();
   if (entries.length === 0) {
     return (

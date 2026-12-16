@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { connection } from "next/server";
-import { Suspense } from "react";
 import { FeaturedSharkHero } from "@/components/featured-shark";
 import { LinkButton } from "@/components/link-button";
 import { LogItem, LogList } from "@/components/log-list";
 import { site } from "@/content/site";
 import { getFactOfTheDay } from "@/lib/facts";
 import { getHomeFeatures } from "@/lib/species";
-import { openRound } from "@/lib/voting";
+import { getOpenRound } from "@/lib/open-round";
 import { monthLabel } from "@/lib/species-rules";
 
 export default function HomePage() {
@@ -17,15 +15,9 @@ export default function HomePage() {
       tabIndex={-1}
       className="log-scope mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12"
     >
-      <Suspense fallback={<Welcome />}>
-        <Features />
-      </Suspense>
-      <Suspense fallback={null}>
-        <FactOfTheDay />
-      </Suspense>
-      <Suspense fallback={null}>
-        <VoteCard />
-      </Suspense>
+      <Features />
+      <FactOfTheDay />
+      <VoteCard />
       <LogList>
         <LogItem title="Which shark are you?">
           <p className="max-w-xl text-lg text-ink-muted">
@@ -68,7 +60,6 @@ function Welcome() {
 }
 
 async function Features() {
-  await connection();
   const { current, previous } = await getHomeFeatures();
   if (!current) return <Welcome />;
   return (
@@ -104,7 +95,6 @@ async function Features() {
 
 /** One fact a day, the same for everyone. Leaves itself out when there are no facts yet. */
 async function FactOfTheDay() {
-  await connection();
   const fact = await getFactOfTheDay();
   if (!fact) return null;
   return (
@@ -127,8 +117,7 @@ async function FactOfTheDay() {
 
 /** Invites people to vote while a round is open. Leaves itself out when voting is closed. */
 async function VoteCard() {
-  await connection();
-  const round = openRound();
+  const round = await getOpenRound();
   if (!round) return null;
   return (
     <LogList>

@@ -5,13 +5,14 @@ import { Suspense } from "react";
 import { ConfirmDelete } from "@/components/delete-account";
 import { LinkButton } from "@/components/link-button";
 import { getCurrentUser } from "@/lib/session";
+import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = { title: "Delete your account", robots: { index: false } };
 
 export default function DeleteAccountPage({ searchParams }: PageProps<"/delete-account">) {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-64 bg-surface-2" />}>
+      <Suspense fallback={<PageLoading />}>
         <Confirmation searchParams={searchParams} />
       </Suspense>
     </main>

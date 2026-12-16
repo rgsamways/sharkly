@@ -26,7 +26,8 @@ export default function ComparePage({ searchParams }: PageProps<"/compare">) {
         </Link>
         .
       </p>
-      <Suspense fallback={<div className="mt-6 h-64 bg-surface-2" />}>
+      {/* Until the address is read, show the empty chooser: right for a visit with no picks. */}
+      <Suspense fallback={<Form a={null} b={null} note={null} />}>
         <Comparison searchParams={searchParams} />
       </Suspense>
     </main>
