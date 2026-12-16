@@ -70,10 +70,14 @@ Members vote on a future Shark of the Month at `/vote`. Rounds and candidates ar
 
 ## Before going public
 
-- Set `contactEmail` in `apps/web/content/site.ts` to an address that receives mail. The privacy and terms pages leave the contact section out until it is set. (`hello@sharkly.ca` sends mail but does not receive it yet.)
+Done: `contactEmail` is `hello@sharkly.ca` (mail routes through Cloudflare Email Routing), and search indexing is on (`ALLOW_INDEXING`).
+
+Still open:
+
 - Read `/privacy` and `/terms`. They are plain-language drafts that describe what the site does today, not legal advice. Update them, and the date in `site.ts`, whenever a feature changes what is collected (the newsletter and payments are next).
-- Open the facts and species pages and read the wording; run `pnpm --filter @sharkly/web check:iucn` for a fresh status check.
-- Then set `ALLOW_INDEXING=true` in Vercel to let search engines in.
+- Read the facts and species pages, especially facts marked medium confidence in `content/facts.ts`; run `pnpm --filter @sharkly/web check:iucn` for a fresh status check.
+- Newsletters stay blocked in production until `postalAddress` in `content/site.ts` is set.
+- Move the Vercel project from the hobby plan to Pro before earning any money.
 
 ## Deleting an account
 
