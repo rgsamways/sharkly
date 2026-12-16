@@ -32,6 +32,59 @@
 3. Finish `staging-setup` before any change that touches the database (needs Robin signed in to the personal Vercel account).
 4. Then `depth-strip`, `compare-three`, `journeys-guide` (rebase and restyle), `about-and-credits`, then the content features.
 
+## What is left to build (the plan, in suggested order)
+
+The full detail is in `docs/roadmap.md` and `docs/requirements.md` (R-numbers in brackets). Nothing here is started except where noted. Rough cost guesses are in Robin's private cost note.
+
+**Housekeeping**
+
+1. Staging site (`staging-setup`): written, not set up; needs Robin signed in to his personal Vercel account.
+2. `docs/sharkly.ca.zone`: commit or delete (Robin's call).
+
+**Small wins**
+
+3. About page (`about-and-credits`, R-22): the live site has none. Text only.
+4. Credits page update (R-23): new data and photos.
+5. Three-way compare (`compare-three`, R-33).
+6. Depth strip (`depth-strip`, R-17, R-18): a small depth bar on profiles, the sharks list, vote and compare; add sources for the zone names.
+7. Journeys guide (`journeys-guide`, R-37): "How shark journeys work". Proposal approved, parked on the `journeys-guide` branch (not pushed); rebase and restyle in the Deep look.
+
+**Content features, one change each (Robin reads each content file first, R-82)**
+
+8. Glossary (`glossary`, R-21): about 79 plain-word terms with sources. First, because other pages link to it.
+9. Ocean zones (`ocean-zones`, R-43).
+10. Dive with the sharks (`dive-explorer`, R-42).
+11. Journeys timeline (`journeys-timeline`, R-40).
+12. Follow a shark (`follow-a-shark`, R-41): needs a new additive table; migration first, then seed, as separate commands.
+13. Sharks of Canada (`sharks-of-canada`, R-45).
+14. Currents and Atlantic Canada (`currents`, R-44).
+15. 450 million years of sharks (`evolution`, R-46).
+16. Other long-lived lineages (`evolution-lineages`, R-47).
+17. How to read a shark tracker (`tracker-explainer`, R-50).
+18. Anatomy explorer and "How sharks work" (`anatomy`, R-48, R-49): [decision: Robin] the diagram first.
+19. Who eats whom (`food-web`, R-51).
+20. Sharks' cousins (`cousins`, R-52).
+21. Neighbour and cousin strips on profiles (`profile-neighbours`, R-56).
+22. Cages, boats and tags (`cages-and-tags`, R-53): ask Fisheries and Oceans Canada about cage-diving rules first.
+23. Games and life list (`games`, R-54, R-55): saved in the browser only.
+24. Mako and Greenland journeys (`journeys-mako-greenland`, R-39).
+25. Site search and Explore hub (`search-and-explore`, R-19, R-20): last, so it covers everything.
+
+**Ideas, each needs Robin's go-ahead first**
+
+- Admin screens to edit sharks and facts without a pull request (`admin-content-editing`).
+- Newsletter sending (`newsletter-send`): blocked until `postalAddress` is set in `content/site.ts`.
+- Member profiles and badges (`profiles-and-badges`).
+- Real artwork instead of the placeholder silhouettes (`artwork`).
+- OCEARCH live tracking (`ocearch-live-tracking`): blocked until OCEARCH and each lead scientist give written permission.
+- A shop (`revenue`): needs the Vercel Pro plan first; port Stripe from `C:\dev\monkeyback`.
+
+**Decisions for Robin, free to make during the break**
+
+- The anatomy diagram; whether and when to contact OCEARCH and ORS (the St. Lawrence Shark Observatory, also called GEERG); the cage-diving question for Fisheries and Oceans Canada.
+- Reading the privacy and terms drafts and the medium-confidence facts in `content/facts.ts`.
+- Whether the quiz should ask one question at a time.
+
 ## Open questions for Robin
 
 - Quiz as one question at a time (the mockup's stepper) as its own change? It is one page of six questions today.
