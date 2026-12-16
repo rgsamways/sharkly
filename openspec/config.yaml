@@ -23,7 +23,7 @@ context: |
   - Keep testing light: fast unit tests only, no browser e2e suite, no long database suites.
     CI must finish in a few minutes.
 
-  Safety locks that stay on until Robin decides: ALLOW_INDEXING off, newsletters blocked in
+  Safety locks that stay on until Robin decides: ALLOW_INDEXING on (switched on 2026-10-23), newsletters blocked in
   production until a postal address is set (content/site.ts), no payments code.
 
 rules:
