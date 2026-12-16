@@ -41,7 +41,8 @@ Planned in `docs/` the BMAD way (`docs/workflow.md`): `brief.md`, `requirements.
 
 ### Phase 1: Deep foundation (Robin wants the new look live first; built on a branch and merged to main, no staging for this one: decision 0005)
 
-- [ ] Deep theme (**proposed 2026-12-15, awaiting Robin's approval; 0 of 28 tasks;** `deep-theme`, R-13 to R-16, R-06, R-07): tokens in `@theme`, fonts, header, footer, sunlight glow, progress line, applied to every existing page (R-25 to R-36). **The glow's rays are soft, not sharply defined, like light in real water (Robin, 2026-12-15).** Includes the contrast and 360px checks. [decision: Robin] light "Shallows" variant or dark only (recommended: dark only).
+- [x] Deep theme (`deep-theme`, merged as PR #36 and live on 2026-12-15; archived). Tokens, fonts, header, footer, soft sunlight glow, reading line, applied to every page, with the contrast and 360px checks. Dark only; photos only on a shark's own page and the Shark of the Month page; sparkle flair removed. The quiz stays one page of six questions: the one-question-at-a-time stepper is a possible later change (Robin to say).
+- [x] Fast pages (`fast-pages`, merged as PR #37 and live on 2026-12-15; archived). Content pages read the content files and are built ahead, so there is no empty block while they load. Content changes now go live on deploy.
 - [ ] Depth strip (`depth-strip`, R-17, R-18): the component on profiles, all the sharks, vote and compare; add zone-name sources.
 - [ ] Three-way compare (`compare-three`, R-33). Small.
 

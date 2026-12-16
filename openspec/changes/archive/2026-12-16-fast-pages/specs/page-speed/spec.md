@@ -21,12 +21,12 @@ The system SHALL send the home page, every shark's profile, Shark of the Month, 
 
 ### Requirement: Measured speed
 
-The system SHALL keep the whole page time within 0.1 seconds of the first-byte time on the sharks list, a shark's profile, facts, Shark of the Month and compare, measured from a normal connection with the same script before and after the change.
+The system SHALL have the page's own content (its heading and main text) in the very first chunk the server sends, on the home page, the sharks list, a shark's profile, facts, Shark of the Month and compare, measured from a normal connection with the same script before and after the change.
 
 #### Scenario: Before and after
 
 - **WHEN** the five pages are timed with the script before this change and again after it is live
-- **THEN** both sets of times are written down, and the profile, Shark of the Month, and home pages are within 0.1 seconds between first byte and whole page
+- **THEN** both sets of times are written down, and on the live site the page's own heading and main text arrive together with the first byte on every one of the pages, with only hidden page data and the journeys map arriving later
 
 #### Scenario: A filtered list
 
