@@ -13,6 +13,7 @@ import { getJourneysForSpecies } from "@/lib/journeys-read";
 import { sharkPreview } from "@/lib/previews";
 import { getSpeciesBySlug } from "@/lib/species";
 import { formatLength, habitatLabel, sizeBand, sizeBandLabel } from "@/lib/species-rules";
+import { PageLoading } from "@/components/page-loading";
 
 export async function generateMetadata({ params }: PageProps<"/sharks/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -45,7 +46,7 @@ export default async function SharkProfilePage({ params }: PageProps<"/sharks/[s
           Compare with another shark
         </Link>
       </p>
-      <Suspense fallback={<div className="mt-6 h-96 bg-surface" />}>
+      <Suspense fallback={<PageLoading className="mt-6" />}>
         <Profile slug={slug} />
       </Suspense>
     </main>

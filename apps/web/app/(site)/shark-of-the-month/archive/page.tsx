@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { LinkButton } from "@/components/link-button";
 import { listArchive } from "@/lib/species";
 import { monthLabel } from "@/lib/species-rules";
+import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "Past sharks of the month",
@@ -18,7 +19,7 @@ export default function ArchivePage() {
         Past sharks of the month
       </h1>
       <p className="mt-4 text-lg text-ink-muted">Every shark we have featured, newest first.</p>
-      <Suspense fallback={<div className="mt-8 h-64 bg-surface" />}>
+      <Suspense fallback={<PageLoading className="mt-8" />}>
         <Entries />
       </Suspense>
     </main>

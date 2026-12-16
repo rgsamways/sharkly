@@ -3,13 +3,14 @@ import { Suspense } from "react";
 import { SignOutButton } from "@/components/auth-forms";
 import { RequestDeleteButton } from "@/components/delete-account";
 import { requireUser } from "@/lib/session";
+import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = { title: "Your account", robots: { index: false } };
 
 export default function AccountPage() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-40 border border-rule bg-surface" />}>
+      <Suspense fallback={<PageLoading />}>
         <AccountContents />
       </Suspense>
     </main>

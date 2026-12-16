@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { FeaturedExtras, FeaturedSharkHero } from "@/components/featured-shark";
 import { LinkButton } from "@/components/link-button";
 import { getCurrentFeature } from "@/lib/species";
+import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "Shark of the Month",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function SharkOfTheMonthPage() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-96 bg-surface" />}>
+      <Suspense fallback={<PageLoading />}>
         <Current />
       </Suspense>
     </main>

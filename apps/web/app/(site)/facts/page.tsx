@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { FactCard, MythCard } from "@/components/fact-card";
 import { FACT_TOPICS, parseFactTopic, type FactTopic } from "@/lib/fact-rules";
 import { countFactsByTopic, listFacts } from "@/lib/facts";
+import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "Shark facts",
@@ -19,7 +20,7 @@ export default function FactsPage({ searchParams }: PageProps<"/facts">) {
         Short facts, and straight answers to things people say about sharks. Every one lists where
         we found it.
       </p>
-      <Suspense fallback={<div className="mt-8 h-64 bg-surface" />}>
+      <Suspense fallback={<PageLoading className="mt-8" />}>
         <Library searchParams={searchParams} />
       </Suspense>
     </main>

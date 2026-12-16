@@ -12,6 +12,7 @@ import {
   SIZE_BANDS,
   type SpeciesFilters,
 } from "@/lib/species-rules";
+import { PageLoading } from "@/components/page-loading";
 
 export const metadata: Metadata = {
   title: "All the sharks",
@@ -44,7 +45,7 @@ export default function SharksPage({ searchParams }: PageProps<"/sharks">) {
           Compare two sharks
         </Link>
       </p>
-      <Suspense fallback={<div className="mt-8 h-64 bg-surface" />}>
+      <Suspense fallback={<PageLoading className="mt-8" />}>
         <Browser searchParams={searchParams} />
       </Suspense>
     </main>
