@@ -25,10 +25,10 @@
 - [x] 4.1 `pnpm format:check` (with `--end-of-line auto`), typecheck, lint, test, build; verify the build needs no database for the content pages (build with `DATABASE_URL` unset and see that it still succeeds for them)
 - [x] 4.2 Run `next start` locally; run the timing script and the "name is in the first response" check on the five pages; write the numbers into `design.md`'s notes; verify profile, Shark of the Month and home are within 0.1 s between first byte and whole page
 - [x] 4.3 Run the 360px check script (kept in `C:\tmp\deep-theme\`) on the changed pages; verify no new overflow, one `h1` each, no console errors
-- [ ] 4.4 Show Robin the before and after numbers and the pages in the browser; get his OK before any push
+- [x] 4.4 Show Robin the before and after numbers and the pages in the browser; get his OK before any push
 
 ## 5. Ship
 
-- [ ] 5.1 Push the branch and open a pull request (with Robin's go-ahead); verify CI passes
-- [ ] 5.2 Merge to `main` with Robin's go-ahead (no migration, no data step); then run the timing script on the live pages and read a profile's HTML; verify the numbers and that a freshly added test shark would appear (reason from the build; do not add content to production for the test); check `robots.txt` still allows indexing
+- [x] 5.1 Push the branch and open a pull request (with Robin's go-ahead); verify CI passes
+- [x] 5.2 Merge to `main` with Robin's go-ahead (no migration, no data step); then run the timing script on the live pages and read a profile's HTML; verify the numbers and that a freshly added test shark would appear (reason from the build; do not add content to production for the test); check `robots.txt` still allows indexing
 - [ ] 5.3 Update `README.md` (how content goes live), `docs/workflow.md` if it mentions `seed:content` for content changes, `docs/roadmap.md` and `docs/handoff/latest.md`; archive the change in its own small pull request

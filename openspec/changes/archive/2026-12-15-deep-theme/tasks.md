@@ -40,6 +40,6 @@
 
 ## 6. Release
 
-- [ ] 6.1 Push the branch and open a pull request (with Robin's go-ahead); verify CI passes
-- [ ] 6.2 Merge to `main` with Robin's go-ahead (no staging; no migration or data load); then open the live pages listed under Migration Plan; verify each loads in the new look, the Vercel deployment is the latest, and `robots.txt` still allows indexing
-- [ ] 6.3 Update `docs/roadmap.md`, `docs/handoff/latest.md` and `README.md` if its description of the look is out of date; archive the change in its own small pull request, which syncs the specs (new `deep-look`, `site-chrome` and `species-photos` updated, `sparkle-flair` removed)
+- [x] 6.1 Push the branch and open a pull request (with Robin's go-ahead); verify CI passes
+- [x] 6.2 Merge to `main` with Robin's go-ahead (no staging; no migration or data load); then open the live pages listed under Migration Plan; verify each loads in the new look, the Vercel deployment is the latest, and `robots.txt` still allows indexing
+- [x] 6.3 Update `docs/roadmap.md`, `docs/handoff/latest.md` and `README.md` if its description of the look is out of date; archive the change in its own small pull request, which syncs the specs (new `deep-look`, `site-chrome` and `species-photos` updated, `sparkle-flair` removed)
